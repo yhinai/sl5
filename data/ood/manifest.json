@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-06T10:13:48.335175+00:00",
+  "sources": {
+    "threagile": {
+      "repo": "https://github.com/Threagile/threagile",
+      "license": "MIT",
+      "rule_file_count": 42
+    },
+    "kubernetes_2019_audit": {
+      "repo": "https://github.com/kubernetes/sig-security",
+      "document": "Trail of Bits / CNCF Kubernetes Threat Model (June 28, 2019)",
+      "license": "Apache-2.0 / CNCF Public Audit Artifact"
+    }
+  },
+  "files": [
+    {
+      "local_path": "data/ood/threagile/schema.json",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/support/schema.json",
+      "fetched_at_utc": "2026-12-06T10:13:41.906779+00:00",
+      "size_bytes": 40280,
+      "sha256": "2f44c0b6396dee00552c2a2614bd1ae64c3e7582a1df730ec8b798107ae715c0"
+    },
+    {
+      "local_path": "data/ood/threagile/technologies.yaml",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/types/technologies.yaml",
+      "fetched_at_utc": "2026-12-06T10:13:41.918591+00:00",
+      "size_bytes": 14324,
+      "sha256": "40f8baba948035312967891d46dd6301236dd5abf4c8055a56b2830cd58f86b9"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/accidental_secret_leak_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/accidental_secret_leak_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:42.233647+00:00",
+      "size_bytes": 8998,
+      "sha256": "2dbea921119b10a79e3c5b8a33e8338b5fec3f512fcdd41257203e16bea150cf"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/code_backdooring_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/code_backdooring_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:42.391800+00:00",
+      "size_bytes": 5807,
+      "sha256": "70348d97518962aa5b786f19c2badfff43be644a7cb807a706bea90c7952508e"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/container_baseimage_backdooring_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/container_baseimage_backdooring_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:42.540255+00:00",
+      "size_bytes": 3992,
+      "sha256": "f5f212a3db9d6d55132ffd1945d78e611e7223d1c1e3922fc8a76cabc0d73abc"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/container_platform_escape_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/container_platform_escape_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:42.692629+00:00",
+      "size_bytes": 5084,
+      "sha256": "0bfa9d9196d21ec1f7a1cb0f371da89b5c8137bbcf9664385c5307e158682659"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/cross_site_request_forgery_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/cross_site_request_forgery_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:42.840247+00:00",
+      "size_bytes": 4612,
+      "sha256": "8d9056a069109e0bae49b847ca446a1c78f1a7dc19927f9d6a37e71af5feaed3"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/cross_site_scripting_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/cross_site_scripting_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:42.977329+00:00",
+      "size_bytes": 3633,
+      "sha256": "3fbd1411265288a961a3978a3b220b91df6701360f5bdae7898c3b082b57eafe"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/dos_risky_access_across_trust_boundary_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/dos_risky_access_across_trust_boundary_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:43.139123+00:00",
+      "size_bytes": 5771,
+      "sha256": "8956ed1546a6864bfc2f033bb51d086a10e0f5002200deee21c137f6a502956b"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/helpers.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/helpers.go",
+      "fetched_at_utc": "2026-12-06T10:13:43.290186+00:00",
+      "size_bytes": 3731,
+      "sha256": "9440205dd0b8b2f9de84a0002cd576030a0efa0aa3c7210f606c301b12637074"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/incomplete_model_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/incomplete_model_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:43.417437+00:00",
+      "size_bytes": 4102,
+      "sha256": "143d7e4353365cc2d1e2821e03b7823903b92fe07852d95bea408941facf271f"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/ldap_injection_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/ldap_injection_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:43.563122+00:00",
+      "size_bytes": 4199,
+      "sha256": "50ab091b15f34b7afb48b8502f373aaac1af87ab3d9a5ea8f89cb181d78adfc2"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_authentication_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_authentication_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:43.734443+00:00",
+      "size_bytes": 5390,
+      "sha256": "8e00b6aa57381481404c29aa27fc1f556ee3865483ee527463e8be8265973b63"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_authentication_second_factor_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_authentication_second_factor_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:43.887142+00:00",
+      "size_bytes": 5303,
+      "sha256": "aa60955b3f049ac4dd9f4fe8db9f80aac1bae30cb84115cbf0462c049f4a0026"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_build_infrastructure_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_build_infrastructure_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.050549+00:00",
+      "size_bytes": 5557,
+      "sha256": "291f7af1d092a9b3e4b73eef2a257ccee9b5ac2a22260e3a7267a7e1e4dbacd9"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_cloud_hardening_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_cloud_hardening_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.172692+00:00",
+      "size_bytes": 16544,
+      "sha256": "74cf93b0fa0815a8421f810e29496b57e66081a5fad686b49733aac672daf8d7"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_file_validation_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_file_validation_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.327029+00:00",
+      "size_bytes": 3857,
+      "sha256": "3e3ad987c31888f61ed35fe877c19d15d3161b94695975341b66f5c30b314844"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_hardening_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_hardening_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.494253+00:00",
+      "size_bytes": 3645,
+      "sha256": "ead84ad1def782b9b8ed287ca7a3a74efe29bbe747c6095e6e22ac0e675302ac"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_identity_propagation_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_identity_propagation_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.631808+00:00",
+      "size_bytes": 5852,
+      "sha256": "6946f44b4435d29e189a368e9e818f1dccee76b354abf5482e779a8197eac186"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_identity_provider_isolation_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_identity_provider_isolation_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.778670+00:00",
+      "size_bytes": 5204,
+      "sha256": "e7212fdd665d044cbfe9be969c5a7aba4966a0a645231f7b23ba98312332641d"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_identity_store_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_identity_store_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:44.911668+00:00",
+      "size_bytes": 4703,
+      "sha256": "f81d5310ded0728937773cd5c5c099d559ff2cff610f6dcf455037085d70f6e5"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_network_segmentation_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_network_segmentation_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.033767+00:00",
+      "size_bytes": 5528,
+      "sha256": "7cb828e193ed4c82e89fb72695d588825c68e09d57f13142277099a8dcd4d646"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_vault_isolation_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_vault_isolation_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.185730+00:00",
+      "size_bytes": 5098,
+      "sha256": "5dec69766f1b1f6c20dc97e3595221b50ff7e75bb3838d86121c7100f1335fc7"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_vault_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_vault_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.337469+00:00",
+      "size_bytes": 4150,
+      "sha256": "d55ff6d92f55a03d3645308a99da04b28015e96dddbaee3cf4e5472c1686bcd3"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/missing_waf_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/missing_waf_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.478740+00:00",
+      "size_bytes": 4053,
+      "sha256": "b517eacfefea576dcf66c465f745036cffa574b6c30ddb7e51792eef5986f62d"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/mixed_targets_on_shared_runtime_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/mixed_targets_on_shared_runtime_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.626494+00:00",
+      "size_bytes": 4929,
+      "sha256": "5b54b3a6bdf2b3edf535b6cbea2c427aa3d7a556f7fad447b3a179f0b8f0f9c0"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/path_traversal_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/path_traversal_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.786959+00:00",
+      "size_bytes": 4165,
+      "sha256": "9c9eeaf29378e0e9f98af3819465f5cf63a51ce55f842dadad0bad5a1b52dacd"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/push_instead_of_pull_deployment_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/push_instead_of_pull_deployment_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:45.930581+00:00",
+      "size_bytes": 4239,
+      "sha256": "b1be8c91dc4047b8c02405a696e06d84704b621d1eccecdf031eb3d7ecc5428a"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/search_query_injection_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/search_query_injection_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.053932+00:00",
+      "size_bytes": 5001,
+      "sha256": "0d04161e2de8f639bfe5b147081dd191831faec6e40f9b27bddb4a8364974a00"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/server_side_request_forgery_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/server_side_request_forgery_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.185743+00:00",
+      "size_bytes": 5837,
+      "sha256": "070b260dedc305009627ac14b8b871403fba679ef92aa703cd3fcf4dcb869d33"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/service_registry_poisoning_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/service_registry_poisoning_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.325420+00:00",
+      "size_bytes": 4150,
+      "sha256": "bdee130a7ed4003fa484fa85939fd319b080c75880fdf9b34e6d783543a7c061"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/sql_nosql_injection_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/sql_nosql_injection_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.462367+00:00",
+      "size_bytes": 4328,
+      "sha256": "65411e8860a41118b09eb0af2c0b9ba1f86ce64d4aa89a7fcdace24910345397"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unchecked_deployment_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unchecked_deployment_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.600585+00:00",
+      "size_bytes": 4646,
+      "sha256": "d994d4ec1b74a534b91a85a1b5741c917999d5f03b06bd30450db17d03df2374"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unencrypted_asset_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unencrypted_asset_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.749709+00:00",
+      "size_bytes": 5094,
+      "sha256": "4a743183335a1bc78feacd8ea4dc4acbf8473d4fa21e850e0abdd12df3137df6"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unencrypted_communication_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unencrypted_communication_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:46.904759+00:00",
+      "size_bytes": 5599,
+      "sha256": "449bdff8d046fad49dd8c8df3e9ab77856437164e7c3e216143e733c366e3a23"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unguarded_access_from_internet_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unguarded_access_from_internet_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.041788+00:00",
+      "size_bytes": 5574,
+      "sha256": "e2eef6c20727300c3b1111f7615119daad25f58aae6e28a10b77f60152ba430f"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unguarded_direct_datastore_access_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unguarded_direct_datastore_access_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.173173+00:00",
+      "size_bytes": 6173,
+      "sha256": "f1db863d0771235bcd43a41b59e9f27c0015a48944029fa56d13e3d43bf2f37e"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unnecessary_communication_link_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unnecessary_communication_link_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.300401+00:00",
+      "size_bytes": 3347,
+      "sha256": "01c08b5de6ee47316d4958d091ef0b66f614b3b7d7e95dd74b28a63d61589247"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unnecessary_data_asset_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unnecessary_data_asset_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.439763+00:00",
+      "size_bytes": 3672,
+      "sha256": "fc7bc2362040a270d56ab5fc84ad311897c42bafa69ee68eed38fd183cacd9b4"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unnecessary_data_transfer_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unnecessary_data_transfer_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.564769+00:00",
+      "size_bytes": 7068,
+      "sha256": "7e169844c036a1d8e566463151f160574da5436074ed2fbe899c6ed361631db5"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/unnecessary_technical_asset_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/unnecessary_technical_asset_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.720486+00:00",
+      "size_bytes": 3118,
+      "sha256": "99cde2cdaa4f547360e4bbc7d6b325088beeaca69d448a2eba7cbe2b29f603aa"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/untrusted_deserialization_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/untrusted_deserialization_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.854345+00:00",
+      "size_bytes": 4937,
+      "sha256": "2d3f7300ae3022f2997219295d6768bb49ac9cbf58c77638b273497d120559cc"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/wrong_communication_link_content_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/wrong_communication_link_content_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:47.992773+00:00",
+      "size_bytes": 5234,
+      "sha256": "209c4e9c252e57a37630b5078a3bb48a172e5555de4b6e90dff7dde3887e11c8"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/wrong_trust_boundary_content_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/wrong_trust_boundary_content_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:48.122921+00:00",
+      "size_bytes": 3069,
+      "sha256": "9d85ad9ab97216dba3d061b9a15d817356c80351085039e423a2d971dc949567"
+    },
+    {
+      "local_path": "data/ood/threagile/rules/xml_external_entity_rule.go",
+      "url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/risks/builtin/xml_external_entity_rule.go",
+      "fetched_at_utc": "2026-12-06T10:13:48.284045+00:00",
+      "size_bytes": 3806,
+      "sha256": "2ee5379cd53caf17a6499f66520afe5e1e5c8df82d0fb8e1d82fc924598ca211"
+    },
+    {
+      "local_path": "data/ood/k8s/Kubernetes_Threat_Model.pdf",
+      "url": "https://raw.githubusercontent.com/kubernetes/sig-security/main/sig-security-external-audit/security-audit-2019/findings/Kubernetes%20Threat%20Model.pdf",
+      "fetched_at_utc": "2026-12-06T10:13:48.334386+00:00",
+      "size_bytes": 595162,
+      "sha256": "cbd3408cac11097c0736fe512324d030a6ed6c2f6ed7f8d6a769609594425d06"
+    }
+  ]
+}

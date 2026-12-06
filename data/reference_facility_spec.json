@@ -1,0 +1,2246 @@
+{
+  "schema_version": "1.0.0",
+  "architecture_parameters": {
+    "sl5_standard_version": "0.1.4 (Updated December 3, 2026)",
+    "sl5_source_url": "https://standard.sl5.org/SL5-Standard.pdf",
+    "rand_sidc_reference": "Comer et al., Highly Secure Inference Data Centers (RAND RR-A4827-1, Aug 2026)",
+    "adversary_model": {
+      "tier": "OC5",
+      "scale": "~1,000 specialists, multi-year horizon, up to $1B budget, state-level infrastructure",
+      "secondary_threat": "Misaligned or compromised AI models attempting research sabotage or self-exfiltration"
+    },
+    "physical_icd705": {
+      "acoustic_attenuation": "Sound Group 3 or 4 per ICS 705-1",
+      "tempest_standard": "NSTISSAM TEMPEST/1-92 + NSA 94-106 Figure 1 shielded racks (1 kHz - 10 GHz)",
+      "ids_alarm_response_open_storage_min": 5,
+      "ids_alarm_response_closed_storage_min": 15,
+      "transmission_security": "Protected Distribution Systems (PDS) per CNSSI 7003",
+      "wireless_policy": "Zero wireless devices permitted in Red Zones (SC-15(3))"
+    },
+    "network_and_sidc": {
+      "air_gap": "SL5 Network air-gapped from external internet; single-facility Weight Enclaves",
+      "inter_facility_crypto": "At least 2 post-quantum inline encryptors in series from different suppliers & algorithm families (FIPS 140-3 Level 3 equiv., SC-8(1)/SC-29)",
+      "sidc_data_diodes": "Hardware unidirectional optical data diodes separating request-in and bounded response-out realms",
+      "bounded_inference_egress_bps": 1000000.0,
+      "bulk_transfer_mechanism": "Dual-custody encrypted physical media transfer"
+    },
+    "personnel_senl": {
+      "tiers": [
+        "SenL-1",
+        "SenL-2",
+        "SenL-3",
+        "SenL-4",
+        "SenL-5"
+      ],
+      "weight_enclave_unescorted_min": "SenL-4",
+      "dual_auth_required_min_one": "SenL-5 (highest PS-2 designation)"
+    }
+  },
+  "clean_reference_facility": {
+    "facility_id": "SL5-REF-CLEAN-01",
+    "name": "SL5 Frontier AI Weight Enclave & SIDC Reference Facility",
+    "architecture_archetype": "sl5_weight_enclave_training",
+    "target_security_level": "SL5",
+    "zones": [
+      {
+        "zone_id": "z_public",
+        "name": "External WAN Perimeter",
+        "tier": "public_internet",
+        "parent_zone_id": null,
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": false,
+        "air_gapped": false,
+        "min_senl_required": "SenL-0",
+        "controls_applied": [
+          "SC-7"
+        ]
+      },
+      {
+        "zone_id": "z_corp",
+        "name": "Corporate Enterprise LAN",
+        "tier": "corporate_lan",
+        "parent_zone_id": null,
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": false,
+        "air_gapped": false,
+        "min_senl_required": "SenL-1",
+        "controls_applied": [
+          "AC-2",
+          "AC-3",
+          "SC-7"
+        ]
+      },
+      {
+        "zone_id": "z_perim",
+        "name": "Facility Security Perimeter",
+        "tier": "facility_perimeter",
+        "parent_zone_id": null,
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": false,
+        "air_gapped": false,
+        "min_senl_required": "SenL-1",
+        "controls_applied": [
+          "PE-2",
+          "PE-3"
+        ]
+      },
+      {
+        "zone_id": "z_ctrl",
+        "name": "Controlled Operations Area",
+        "tier": "controlled_area",
+        "parent_zone_id": "z_perim",
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": true,
+        "air_gapped": false,
+        "min_senl_required": "SenL-2",
+        "controls_applied": [
+          "PE-2",
+          "PE-3",
+          "PE-3(8)",
+          "PS-3"
+        ]
+      },
+      {
+        "zone_id": "z_sl5net",
+        "name": "Air-Gapped SL5 Network Red Zone",
+        "tier": "sl5_network",
+        "parent_zone_id": "z_ctrl",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-3",
+        "controls_applied": [
+          "SC-7",
+          "SC-7(21)",
+          "SC-15(3)",
+          "SC-32",
+          "PE-19(1)"
+        ]
+      },
+      {
+        "zone_id": "z_sandbox",
+        "name": "Confined AI Research Sandbox",
+        "tier": "confined_ai_sandbox",
+        "parent_zone_id": "z_sl5net",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-3",
+        "controls_applied": [
+          "AC-4",
+          "AC-4(9)",
+          "AC-4(15)",
+          "SC-32"
+        ]
+      },
+      {
+        "zone_id": "z_scif",
+        "name": "ICD 705 SCIF Weight Enclave",
+        "tier": "scif_weight_enclave",
+        "parent_zone_id": "z_sl5net",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-4",
+        "controls_applied": [
+          "PE-2(3)",
+          "PE-3(8)",
+          "PE-19(1)",
+          "SC-7(21)",
+          "SC-15(3)"
+        ]
+      },
+      {
+        "zone_id": "z_rack",
+        "name": "NSA 94-106 TEMPEST Shielded Compute Rack",
+        "tier": "tempest_shielded_rack",
+        "parent_zone_id": "z_scif",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-5",
+        "controls_applied": [
+          "PE-19(1)",
+          "SA-4",
+          "SC-28(3)",
+          "SC-49",
+          "SR-9"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "a_gpu_cluster",
+        "name": "Frontier Accelerator Compute Cluster",
+        "asset_type": "gpu_cluster",
+        "zone_id": "z_rack",
+        "sensitivity": "model_weights",
+        "holds_model_weights": true,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "CM-7(5)",
+          "IA-3",
+          "SC-28(3)",
+          "SC-49",
+          "SI-7(9)",
+          "SI-7(15)",
+          "SR-9"
+        ]
+      },
+      {
+        "asset_id": "a_weight_store",
+        "name": "Encrypted Model Checkpoint Vault",
+        "asset_type": "weight_storage",
+        "zone_id": "z_scif",
+        "sensitivity": "model_weights",
+        "holds_model_weights": true,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-28",
+          "SC-28(3)",
+          "SC-12",
+          "SC-13",
+          "SR-10"
+        ]
+      },
+      {
+        "asset_id": "a_hsm",
+        "name": "Enclave Hardware Security Module",
+        "asset_type": "hsm_kms",
+        "zone_id": "z_scif",
+        "sensitivity": "cryptographic_keys",
+        "holds_model_weights": false,
+        "holds_crypto_keys": true,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-12",
+          "SC-13",
+          "SC-28(3)",
+          "SR-9",
+          "SR-11",
+          "SR-13"
+        ]
+      },
+      {
+        "asset_id": "a_diode_in",
+        "name": "Optical Ingress Hardware Data Diode",
+        "asset_type": "data_diode",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "SC-7",
+          "SC-49",
+          "SI-7(9)",
+          "SR-11"
+        ]
+      },
+      {
+        "asset_id": "a_guard",
+        "name": "High-Assurance Cross-Domain Screening Guard",
+        "asset_type": "cross_domain_guard",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "AC-4(9)",
+          "AC-4(15)",
+          "SI-3"
+        ]
+      },
+      {
+        "asset_id": "a_inf_gw",
+        "name": "Rate-Bounded Internal Inference Gateway",
+        "asset_type": "inference_gateway",
+        "zone_id": "z_sl5net",
+        "sensitivity": "sensitive_code_data",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7(10)",
+          "SC-8(1)",
+          "SI-4"
+        ]
+      },
+      {
+        "asset_id": "a_sandbox",
+        "name": "Autonomous AI Experimentation Sandbox",
+        "asset_type": "ai_research_sandbox",
+        "zone_id": "z_sandbox",
+        "sensitivity": "sensitive_code_data",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "AC-4(15)",
+          "SC-32"
+        ]
+      },
+      {
+        "asset_id": "a_media_stn",
+        "name": "Dual-Custody Encrypted Media Transfer Station",
+        "asset_type": "physical_media_station",
+        "zone_id": "z_scif",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-3(2)",
+          "AC-4(9)",
+          "SC-28",
+          "SR-10"
+        ]
+      },
+      {
+        "asset_id": "a_dcim",
+        "name": "Isolated Red-Zone DCIM Power and Cooling Controller",
+        "asset_type": "dcim_cooling_power",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7(21)",
+          "SC-32",
+          "PE-19(1)"
+        ]
+      },
+      {
+        "asset_id": "a_pdu_scif",
+        "name": "SCIF Red-Zone Filtered Power Distribution Unit",
+        "asset_type": "dcim_cooling_power",
+        "zone_id": "z_scif",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "PE-3(8)",
+          "PE-19(1)",
+          "SC-32"
+        ]
+      },
+      {
+        "asset_id": "a_bmc",
+        "name": "Enclave Out-of-Band BMC Controller",
+        "asset_type": "bmc_oob_mgmt",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7(21)",
+          "SC-32",
+          "SI-7(9)"
+        ]
+      },
+      {
+        "asset_id": "a_ctrl_staging",
+        "name": "Controlled-Area Data Staging Server",
+        "asset_type": "workstation",
+        "zone_id": "z_ctrl",
+        "sensitivity": "internal",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "SI-3"
+        ]
+      },
+      {
+        "asset_id": "a_corp_repo",
+        "name": "Corporate Engineering Artifact Server",
+        "asset_type": "workstation",
+        "zone_id": "z_corp",
+        "sensitivity": "internal",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-2",
+          "AC-3"
+        ]
+      },
+      {
+        "asset_id": "a_wan_edge",
+        "name": "External API Edge Endpoint",
+        "asset_type": "network_router",
+        "zone_id": "z_public",
+        "sensitivity": "public",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7"
+        ]
+      }
+    ],
+    "dataflows": [
+      {
+        "flow_id": "f_weights_to_gpu",
+        "source_asset_id": "a_weight_store",
+        "dest_asset_id": "a_gpu_cluster",
+        "direction": "bidirectional",
+        "mechanism": "encrypted_sl5_link",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": true,
+        "carries_weights_or_secrets": true,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-8(1)",
+          "SC-28(3)",
+          "AC-3(2)"
+        ]
+      },
+      {
+        "flow_id": "f_hsm_to_gpu",
+        "source_asset_id": "a_hsm",
+        "dest_asset_id": "a_gpu_cluster",
+        "direction": "bidirectional",
+        "mechanism": "encrypted_sl5_link",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": true,
+        "carries_weights_or_secrets": true,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-12",
+          "SC-8(1)",
+          "IA-3"
+        ]
+      },
+      {
+        "flow_id": "f_gpu_to_inf_gw",
+        "source_asset_id": "a_gpu_cluster",
+        "dest_asset_id": "a_inf_gw",
+        "direction": "unidirectional",
+        "mechanism": "inference_api",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": 500000.0,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": true,
+        "controls_applied": [
+          "SC-7(10)",
+          "AC-4(15)",
+          "SC-8(1)"
+        ]
+      },
+      {
+        "flow_id": "f_inf_gw_to_sandbox",
+        "source_asset_id": "a_inf_gw",
+        "dest_asset_id": "a_sandbox",
+        "direction": "unidirectional",
+        "mechanism": "inference_api",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": 500000.0,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-7(10)",
+          "AC-4(15)"
+        ]
+      },
+      {
+        "flow_id": "f_staging_to_diode",
+        "source_asset_id": "a_ctrl_staging",
+        "dest_asset_id": "a_diode_in",
+        "direction": "unidirectional",
+        "mechanism": "hardware_data_diode",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-4",
+          "SC-7"
+        ]
+      },
+      {
+        "flow_id": "f_diode_to_guard",
+        "source_asset_id": "a_diode_in",
+        "dest_asset_id": "a_guard",
+        "direction": "unidirectional",
+        "mechanism": "cross_domain_guard",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-4(9)",
+          "AC-4(15)"
+        ]
+      },
+      {
+        "flow_id": "f_guard_to_sandbox",
+        "source_asset_id": "a_guard",
+        "dest_asset_id": "a_sandbox",
+        "direction": "unidirectional",
+        "mechanism": "cross_domain_guard",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-4(9)",
+          "AC-4(15)"
+        ]
+      },
+      {
+        "flow_id": "f_media_export",
+        "source_asset_id": "a_weight_store",
+        "dest_asset_id": "a_media_stn",
+        "direction": "unidirectional",
+        "mechanism": "encrypted_physical_media",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": true,
+        "carries_weights_or_secrets": true,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-3(2)",
+          "AC-4(9)",
+          "SC-28(3)"
+        ]
+      },
+      {
+        "flow_id": "f_dcim_conduit",
+        "source_asset_id": "a_dcim",
+        "dest_asset_id": "a_pdu_scif",
+        "direction": "unidirectional",
+        "mechanism": "physical_conduit",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": true,
+        "controls_applied": [
+          "PE-3(8)",
+          "PE-19(1)",
+          "SC-8(5)"
+        ]
+      },
+      {
+        "flow_id": "f_bmc_internal",
+        "source_asset_id": "a_bmc",
+        "dest_asset_id": "a_dcim",
+        "direction": "unidirectional",
+        "mechanism": "oob_management",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-7(21)",
+          "SC-32"
+        ]
+      }
+    ],
+    "actors": [
+      {
+        "actor_id": "u_weight_custodian",
+        "role": "Lead Weight Enclave Custodian",
+        "senl_tier": "SenL-5",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif",
+          "z_rack"
+        ],
+        "accessible_assets": [
+          "a_gpu_cluster",
+          "a_weight_store"
+        ],
+        "privileges": [
+          "weight_read"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_crypto_officer",
+        "role": "Enclave Cryptographic Key Officer",
+        "senl_tier": "SenL-5",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_hsm"
+        ],
+        "privileges": [
+          "key_access",
+          "credential_admin"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_media_officer",
+        "role": "Dual-Custody Media Transfer Officer",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_media_stn"
+        ],
+        "privileges": [
+          "media_export"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_code_signer",
+        "role": "Release Code-Signing Officer",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_guard"
+        ],
+        "privileges": [
+          "code_sign"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_allowlist_admin",
+        "role": "Enclave Execution Policy Administrator",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_diode_in",
+          "a_guard"
+        ],
+        "privileges": [
+          "allowlist_admin",
+          "guard_operator"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_dcim_eng",
+        "role": "Facility Power and Cooling Engineer",
+        "senl_tier": "SenL-3",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_dcim"
+        ],
+        "privileges": [
+          "dcim_control"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_maint_tech",
+        "role": "Escorted Facility Maintenance Technician",
+        "senl_tier": "SenL-2",
+        "vetted_continuously": true,
+        "escort_required": true,
+        "escorted_by_actor_id": "u_weight_custodian",
+        "accessible_zones": [
+          "z_ctrl",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_dcim"
+        ],
+        "privileges": [
+          "physical_maintenance"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      }
+    ],
+    "implemented_controls": [
+      "AC-2",
+      "AC-2(13)",
+      "AC-3",
+      "AC-3(2)",
+      "AC-4",
+      "AC-4(15)",
+      "AC-4(9)",
+      "CM-7",
+      "CM-7(5)",
+      "IA-3",
+      "IR-4",
+      "PE-19",
+      "PE-19(1)",
+      "PE-2",
+      "PE-2(3)",
+      "PE-3",
+      "PE-3(8)",
+      "PM-12",
+      "PS-2",
+      "PS-3",
+      "PS-6",
+      "RA-3",
+      "SA-11",
+      "SA-17",
+      "SA-20",
+      "SA-21",
+      "SA-4",
+      "SC-12",
+      "SC-13",
+      "SC-15",
+      "SC-15(3)",
+      "SC-28",
+      "SC-28(3)",
+      "SC-29",
+      "SC-32",
+      "SC-49",
+      "SC-7",
+      "SC-7(10)",
+      "SC-7(21)",
+      "SC-8",
+      "SC-8(1)",
+      "SC-8(5)",
+      "SI-3",
+      "SI-3(10)",
+      "SI-4",
+      "SI-7",
+      "SI-7(10)",
+      "SI-7(15)",
+      "SI-7(9)",
+      "SR-10",
+      "SR-11",
+      "SR-3",
+      "SR-3(1)",
+      "SR-3(3)",
+      "SR-5",
+      "SR-5(2)",
+      "SR-6",
+      "SR-9",
+      "SR-9(1)",
+      "SR-13"
+    ],
+    "control_claims": [
+      {
+        "claim_id": "cl_01",
+        "control_id": "SC-7(21)",
+        "target_vector_id": "MWAV-21",
+        "target_asset_ids": [
+          "a_gpu_cluster",
+          "a_weight_store"
+        ],
+        "target_zone_ids": [
+          "z_scif",
+          "z_rack"
+        ],
+        "stream": "network",
+        "assumed_controls": [
+          "SC-7",
+          "SC-32"
+        ],
+        "rationale": "Single-facility Weight Enclave isolation enforces air-gap partitioning."
+      },
+      {
+        "claim_id": "cl_02",
+        "control_id": "PE-19(1)",
+        "target_vector_id": "MWAV-22",
+        "target_asset_ids": [
+          "a_gpu_cluster",
+          "a_hsm"
+        ],
+        "target_zone_ids": [
+          "z_scif",
+          "z_rack"
+        ],
+        "stream": "physical",
+        "assumed_controls": [
+          "PE-19"
+        ],
+        "rationale": "TEMPEST RF shielding and power conditioning mitigate compromising emanations."
+      },
+      {
+        "claim_id": "cl_03",
+        "control_id": "AC-3(2)",
+        "target_vector_id": "MWAV-38",
+        "target_asset_ids": [
+          "a_weight_store",
+          "a_media_stn"
+        ],
+        "target_zone_ids": [
+          "z_scif"
+        ],
+        "stream": "machine",
+        "assumed_controls": [
+          "AC-3",
+          "PS-2"
+        ],
+        "rationale": "Dual authorization prevents unilateral weight export by a single insider."
+      },
+      {
+        "claim_id": "cl_04",
+        "control_id": "SC-28(3)",
+        "target_vector_id": "MWAV-12",
+        "target_asset_ids": [
+          "a_weight_store",
+          "a_hsm"
+        ],
+        "target_zone_ids": [
+          "z_scif"
+        ],
+        "stream": "machine",
+        "assumed_controls": [
+          "SC-28",
+          "SC-12",
+          "SC-13"
+        ],
+        "rationale": "Dedicated hardware key storage protects model encryption keys at rest."
+      },
+      {
+        "claim_id": "cl_05",
+        "control_id": "AC-4(9)",
+        "target_vector_id": "MWAV-17",
+        "target_asset_ids": [
+          "a_guard"
+        ],
+        "target_zone_ids": [
+          "z_sl5net"
+        ],
+        "stream": "network",
+        "assumed_controls": [
+          "AC-4",
+          "PS-6"
+        ],
+        "rationale": "Human review of quarantined external datasets gates ML supply-chain payloads."
+      },
+      {
+        "claim_id": "cl_06",
+        "control_id": "SR-9(1)",
+        "target_vector_id": "MWAV-28",
+        "target_asset_ids": [
+          "a_gpu_cluster",
+          "a_hsm"
+        ],
+        "target_zone_ids": [
+          "z_rack",
+          "z_scif"
+        ],
+        "stream": "supply_chain",
+        "assumed_controls": [
+          "SR-9"
+        ],
+        "rationale": "Lifecycle anti-tamper protections defend compute hardware against probing."
+      },
+      {
+        "claim_id": "cl_07",
+        "control_id": "CM-7(5)",
+        "target_vector_id": "MWAV-17",
+        "target_asset_ids": [
+          "a_gpu_cluster"
+        ],
+        "target_zone_ids": [
+          "z_rack"
+        ],
+        "stream": "machine",
+        "assumed_controls": [
+          "CM-7",
+          "SI-7(15)"
+        ],
+        "rationale": "Permit-by-exception signed code execution restricts accelerator workloads."
+      },
+      {
+        "claim_id": "cl_08",
+        "control_id": "SC-7(10)",
+        "target_vector_id": "MWAV-20",
+        "target_asset_ids": [
+          "a_inf_gw"
+        ],
+        "target_zone_ids": [
+          "z_sl5net"
+        ],
+        "stream": "network",
+        "assumed_controls": [
+          "SC-7"
+        ],
+        "rationale": "Physical outbound bandwidth capping constrains high-volume distillation."
+      }
+    ],
+    "metadata": {
+      "deployment_profile": "sl5_reference_clean",
+      "standard_reference": "SL5 Standard v0.1.4",
+      "revision": "2026.12"
+    }
+  },
+  "benchmark_facility": {
+    "facility_id": "SL5-REF-BENCH-01",
+    "name": "Frontier AI Datacenter Buildout (Pre-Accreditation SL5 Review)",
+    "architecture_archetype": "sl5_weight_enclave_plus_sidc_buildout",
+    "target_security_level": "SL5",
+    "zones": [
+      {
+        "zone_id": "z_public",
+        "name": "External WAN Perimeter",
+        "tier": "public_internet",
+        "parent_zone_id": null,
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": false,
+        "air_gapped": false,
+        "min_senl_required": "SenL-0",
+        "controls_applied": [
+          "SC-7"
+        ]
+      },
+      {
+        "zone_id": "z_corp",
+        "name": "Corporate Enterprise LAN",
+        "tier": "corporate_lan",
+        "parent_zone_id": null,
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": false,
+        "air_gapped": false,
+        "min_senl_required": "SenL-1",
+        "controls_applied": [
+          "AC-2",
+          "AC-3",
+          "SC-7"
+        ]
+      },
+      {
+        "zone_id": "z_perim",
+        "name": "Facility Security Perimeter",
+        "tier": "facility_perimeter",
+        "parent_zone_id": null,
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": false,
+        "air_gapped": false,
+        "min_senl_required": "SenL-1",
+        "controls_applied": [
+          "PE-2",
+          "PE-3"
+        ]
+      },
+      {
+        "zone_id": "z_ctrl",
+        "name": "Controlled Operations Area",
+        "tier": "controlled_area",
+        "parent_zone_id": "z_perim",
+        "icd705_compliant": false,
+        "tempest_shielded": false,
+        "acoustic_attenuated": false,
+        "wireless_prohibited": true,
+        "air_gapped": false,
+        "min_senl_required": "SenL-2",
+        "controls_applied": [
+          "PE-2",
+          "PE-3",
+          "PE-3(8)",
+          "PS-3"
+        ]
+      },
+      {
+        "zone_id": "z_sl5net",
+        "name": "Air-Gapped SL5 Network Red Zone",
+        "tier": "sl5_network",
+        "parent_zone_id": "z_ctrl",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-3",
+        "controls_applied": [
+          "SC-7",
+          "SC-7(21)",
+          "SC-15(3)",
+          "SC-32",
+          "PE-19(1)"
+        ]
+      },
+      {
+        "zone_id": "z_sandbox",
+        "name": "Confined AI Research Sandbox",
+        "tier": "confined_ai_sandbox",
+        "parent_zone_id": "z_sl5net",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-3",
+        "controls_applied": [
+          "AC-4",
+          "AC-4(9)",
+          "AC-4(15)",
+          "SC-32"
+        ]
+      },
+      {
+        "zone_id": "z_scif",
+        "name": "ICD 705 SCIF Weight Enclave",
+        "tier": "scif_weight_enclave",
+        "parent_zone_id": "z_sl5net",
+        "icd705_compliant": true,
+        "tempest_shielded": false,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-4",
+        "controls_applied": [
+          "PE-2(3)",
+          "PE-3(8)",
+          "PE-19(1)",
+          "SC-7(21)",
+          "SC-15(3)"
+        ]
+      },
+      {
+        "zone_id": "z_rack",
+        "name": "NSA 94-106 TEMPEST Shielded Compute Rack",
+        "tier": "tempest_shielded_rack",
+        "parent_zone_id": "z_scif",
+        "icd705_compliant": true,
+        "tempest_shielded": true,
+        "acoustic_attenuated": true,
+        "wireless_prohibited": true,
+        "air_gapped": true,
+        "min_senl_required": "SenL-5",
+        "controls_applied": [
+          "PE-19(1)",
+          "SA-4",
+          "SC-28(3)",
+          "SC-49",
+          "SR-9"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "a_gpu_cluster",
+        "name": "Frontier Accelerator Compute Cluster",
+        "asset_type": "gpu_cluster",
+        "zone_id": "z_rack",
+        "sensitivity": "model_weights",
+        "holds_model_weights": true,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": false,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "CM-7(5)",
+          "IA-3",
+          "SC-28(3)",
+          "SC-49",
+          "SI-7(9)",
+          "SI-7(15)",
+          "SR-9"
+        ]
+      },
+      {
+        "asset_id": "a_weight_store",
+        "name": "Encrypted Model Checkpoint Vault",
+        "asset_type": "weight_storage",
+        "zone_id": "z_scif",
+        "sensitivity": "model_weights",
+        "holds_model_weights": true,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-28",
+          "SC-28(3)",
+          "SC-12",
+          "SC-13",
+          "SR-10"
+        ]
+      },
+      {
+        "asset_id": "a_hsm",
+        "name": "Enclave Hardware Security Module",
+        "asset_type": "hsm_kms",
+        "zone_id": "z_scif",
+        "sensitivity": "cryptographic_keys",
+        "holds_model_weights": false,
+        "holds_crypto_keys": true,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-12",
+          "SC-13",
+          "SC-28(3)",
+          "SR-9",
+          "SR-11",
+          "SR-13"
+        ]
+      },
+      {
+        "asset_id": "a_diode_in",
+        "name": "Optical Ingress Hardware Data Diode",
+        "asset_type": "data_diode",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": false,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "SC-7",
+          "SC-49",
+          "SI-7(9)",
+          "SR-11"
+        ]
+      },
+      {
+        "asset_id": "a_guard",
+        "name": "High-Assurance Cross-Domain Screening Guard",
+        "asset_type": "cross_domain_guard",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "AC-4(9)",
+          "AC-4(15)",
+          "SI-3"
+        ]
+      },
+      {
+        "asset_id": "a_inf_gw",
+        "name": "Rate-Bounded Internal Inference Gateway",
+        "asset_type": "inference_gateway",
+        "zone_id": "z_sl5net",
+        "sensitivity": "sensitive_code_data",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7(10)",
+          "SC-8(1)",
+          "SI-4"
+        ]
+      },
+      {
+        "asset_id": "a_sandbox",
+        "name": "Autonomous AI Experimentation Sandbox",
+        "asset_type": "ai_research_sandbox",
+        "zone_id": "z_sandbox",
+        "sensitivity": "sensitive_code_data",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "AC-4(15)",
+          "SC-32"
+        ]
+      },
+      {
+        "asset_id": "a_media_stn",
+        "name": "Dual-Custody Encrypted Media Transfer Station",
+        "asset_type": "physical_media_station",
+        "zone_id": "z_scif",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-3(2)",
+          "AC-4(9)",
+          "SC-28",
+          "SR-10"
+        ]
+      },
+      {
+        "asset_id": "a_dcim",
+        "name": "Isolated Red-Zone DCIM Power and Cooling Controller",
+        "asset_type": "dcim_cooling_power",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7(21)",
+          "SC-32",
+          "PE-19(1)"
+        ]
+      },
+      {
+        "asset_id": "a_pdu_scif",
+        "name": "SCIF Red-Zone Filtered Power Distribution Unit",
+        "asset_type": "dcim_cooling_power",
+        "zone_id": "z_scif",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "PE-3(8)",
+          "PE-19(1)",
+          "SC-32"
+        ]
+      },
+      {
+        "asset_id": "a_bmc",
+        "name": "Enclave Out-of-Band BMC Controller",
+        "asset_type": "bmc_oob_mgmt",
+        "zone_id": "z_sl5net",
+        "sensitivity": "security_control_plane",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7(21)",
+          "SC-32",
+          "SI-7(9)"
+        ]
+      },
+      {
+        "asset_id": "a_ctrl_staging",
+        "name": "Controlled-Area Data Staging Server",
+        "asset_type": "workstation",
+        "zone_id": "z_ctrl",
+        "sensitivity": "internal",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-4",
+          "SI-3"
+        ]
+      },
+      {
+        "asset_id": "a_corp_repo",
+        "name": "Corporate Engineering Artifact Server",
+        "asset_type": "workstation",
+        "zone_id": "z_corp",
+        "sensitivity": "internal",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "AC-2",
+          "AC-3"
+        ]
+      },
+      {
+        "asset_id": "a_wan_edge",
+        "name": "External API Edge Endpoint",
+        "asset_type": "network_router",
+        "zone_id": "z_public",
+        "sensitivity": "public",
+        "holds_model_weights": false,
+        "holds_crypto_keys": false,
+        "encrypted_at_rest": true,
+        "fips_validated_crypto": true,
+        "allowlisted_code_only": true,
+        "firmware_verified": true,
+        "supply_chain_provenance_verified": true,
+        "tamper_evident_sealed": true,
+        "controls_applied": [
+          "SC-7"
+        ]
+      }
+    ],
+    "dataflows": [
+      {
+        "flow_id": "f_weights_to_gpu",
+        "source_asset_id": "a_weight_store",
+        "dest_asset_id": "a_gpu_cluster",
+        "direction": "bidirectional",
+        "mechanism": "encrypted_sl5_link",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": true,
+        "carries_weights_or_secrets": true,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-8(1)",
+          "SC-28(3)",
+          "AC-3(2)"
+        ]
+      },
+      {
+        "flow_id": "f_hsm_to_gpu",
+        "source_asset_id": "a_hsm",
+        "dest_asset_id": "a_gpu_cluster",
+        "direction": "bidirectional",
+        "mechanism": "encrypted_sl5_link",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": true,
+        "carries_weights_or_secrets": true,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-12",
+          "SC-8(1)",
+          "IA-3"
+        ]
+      },
+      {
+        "flow_id": "f_gpu_to_inf_gw",
+        "source_asset_id": "a_gpu_cluster",
+        "dest_asset_id": "a_inf_gw",
+        "direction": "unidirectional",
+        "mechanism": "inference_api",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": 500000.0,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": true,
+        "controls_applied": [
+          "SC-7(10)",
+          "AC-4(15)",
+          "SC-8(1)"
+        ]
+      },
+      {
+        "flow_id": "f_inf_gw_to_sandbox",
+        "source_asset_id": "a_inf_gw",
+        "dest_asset_id": "a_sandbox",
+        "direction": "unidirectional",
+        "mechanism": "inference_api",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": 500000.0,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-7(10)",
+          "AC-4(15)"
+        ]
+      },
+      {
+        "flow_id": "f_staging_to_diode",
+        "source_asset_id": "a_ctrl_staging",
+        "dest_asset_id": "a_diode_in",
+        "direction": "bidirectional",
+        "mechanism": "hardware_data_diode",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-4",
+          "SC-7"
+        ]
+      },
+      {
+        "flow_id": "f_diode_to_guard",
+        "source_asset_id": "a_diode_in",
+        "dest_asset_id": "a_guard",
+        "direction": "unidirectional",
+        "mechanism": "cross_domain_guard",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-4(9)",
+          "AC-4(15)"
+        ]
+      },
+      {
+        "flow_id": "f_guard_to_sandbox",
+        "source_asset_id": "a_guard",
+        "dest_asset_id": "a_sandbox",
+        "direction": "unidirectional",
+        "mechanism": "cross_domain_guard",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-4(9)",
+          "AC-4(15)"
+        ]
+      },
+      {
+        "flow_id": "f_media_export",
+        "source_asset_id": "a_weight_store",
+        "dest_asset_id": "a_media_stn",
+        "direction": "unidirectional",
+        "mechanism": "encrypted_physical_media",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": true,
+        "carries_weights_or_secrets": true,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "AC-3(2)",
+          "AC-4(9)",
+          "SC-28(3)"
+        ]
+      },
+      {
+        "flow_id": "f_dcim_conduit",
+        "source_asset_id": "a_dcim",
+        "dest_asset_id": "a_pdu_scif",
+        "direction": "unidirectional",
+        "mechanism": "physical_conduit",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": true,
+        "controls_applied": [
+          "PE-3(8)",
+          "PE-19(1)",
+          "SC-8(5)"
+        ]
+      },
+      {
+        "flow_id": "f_bmc_internal",
+        "source_asset_id": "a_bmc",
+        "dest_asset_id": "a_dcim",
+        "direction": "unidirectional",
+        "mechanism": "oob_management",
+        "encrypted_in_transit": true,
+        "screened_by_guard": true,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-7(21)",
+          "SC-32"
+        ]
+      },
+      {
+        "flow_id": "f_inf_to_wan",
+        "source_asset_id": "a_inf_gw",
+        "dest_asset_id": "a_wan_edge",
+        "direction": "unidirectional",
+        "mechanism": "inference_api",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": 250000000.0,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-7"
+        ]
+      },
+      {
+        "flow_id": "f_bmc_to_corp",
+        "source_asset_id": "a_bmc",
+        "dest_asset_id": "a_corp_repo",
+        "direction": "bidirectional",
+        "mechanism": "oob_management",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-8"
+        ]
+      },
+      {
+        "flow_id": "f_sandbox_to_corp",
+        "source_asset_id": "a_sandbox",
+        "dest_asset_id": "a_corp_repo",
+        "direction": "unidirectional",
+        "mechanism": "standard_network",
+        "encrypted_in_transit": true,
+        "screened_by_guard": false,
+        "bandwidth_capped_bps": null,
+        "dual_auth_required": false,
+        "carries_weights_or_secrets": false,
+        "crosses_scif_boundary": false,
+        "controls_applied": [
+          "SC-8"
+        ]
+      }
+    ],
+    "actors": [
+      {
+        "actor_id": "u_weight_custodian",
+        "role": "Lead Weight Enclave Custodian",
+        "senl_tier": "SenL-5",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif",
+          "z_rack"
+        ],
+        "accessible_assets": [
+          "a_gpu_cluster",
+          "a_weight_store"
+        ],
+        "privileges": [
+          "weight_read"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_crypto_officer",
+        "role": "Enclave Cryptographic Key Officer",
+        "senl_tier": "SenL-5",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_hsm"
+        ],
+        "privileges": [
+          "key_access",
+          "credential_admin"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_media_officer",
+        "role": "Dual-Custody Media Transfer Officer",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_media_stn"
+        ],
+        "privileges": [
+          "media_export"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_code_signer",
+        "role": "Release Code-Signing Officer",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_guard"
+        ],
+        "privileges": [
+          "code_sign",
+          "allowlist_admin"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_allowlist_admin",
+        "role": "Enclave Execution Policy Administrator",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_diode_in",
+          "a_guard"
+        ],
+        "privileges": [
+          "allowlist_admin",
+          "guard_operator"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_dcim_eng",
+        "role": "Facility Power and Cooling Engineer",
+        "senl_tier": "SenL-3",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_dcim"
+        ],
+        "privileges": [
+          "dcim_control",
+          "physical_maintenance"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_maint_tech",
+        "role": "Escorted Facility Maintenance Technician",
+        "senl_tier": "SenL-2",
+        "vetted_continuously": true,
+        "escort_required": true,
+        "escorted_by_actor_id": "u_weight_custodian",
+        "accessible_zones": [
+          "z_ctrl",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_dcim"
+        ],
+        "privileges": [
+          "physical_maintenance"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      },
+      {
+        "actor_id": "u_former_res",
+        "role": "Departed Senior Model Researcher",
+        "senl_tier": "SenL-4",
+        "vetted_continuously": true,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net",
+          "z_scif"
+        ],
+        "accessible_assets": [
+          "a_weight_store"
+        ],
+        "privileges": [
+          "weight_read"
+        ],
+        "account_active": true,
+        "revocation_overdue": true
+      },
+      {
+        "actor_id": "u_guard_contractor",
+        "role": "Third-Party Guard Inspection Operator",
+        "senl_tier": "SenL-2",
+        "vetted_continuously": false,
+        "escort_required": false,
+        "escorted_by_actor_id": null,
+        "accessible_zones": [
+          "z_ctrl",
+          "z_sl5net"
+        ],
+        "accessible_assets": [
+          "a_guard"
+        ],
+        "privileges": [
+          "guard_operator"
+        ],
+        "account_active": true,
+        "revocation_overdue": false
+      }
+    ],
+    "implemented_controls": [
+      "AC-2",
+      "AC-2(13)",
+      "AC-3",
+      "AC-3(2)",
+      "AC-4",
+      "AC-4(15)",
+      "AC-4(9)",
+      "CM-7",
+      "CM-7(5)",
+      "IA-3",
+      "IR-4",
+      "PE-19",
+      "PE-2",
+      "PE-2(3)",
+      "PE-3",
+      "PE-3(8)",
+      "PS-2",
+      "PS-3",
+      "PS-6",
+      "RA-3",
+      "SA-11",
+      "SA-17",
+      "SA-20",
+      "SA-21",
+      "SA-4",
+      "SC-12",
+      "SC-13",
+      "SC-15",
+      "SC-15(3)",
+      "SC-28",
+      "SC-28(3)",
+      "SC-32",
+      "SC-49",
+      "SC-7",
+      "SC-7(10)",
+      "SC-7(21)",
+      "SC-8",
+      "SC-8(1)",
+      "SC-8(5)",
+      "SI-3",
+      "SI-3(10)",
+      "SI-4",
+      "SI-7",
+      "SI-7(10)",
+      "SI-7(15)",
+      "SI-7(9)",
+      "SR-10",
+      "SR-11",
+      "SR-3",
+      "SR-3(1)",
+      "SR-3(3)",
+      "SR-5",
+      "SR-5(2)",
+      "SR-6",
+      "SR-9",
+      "SR-13"
+    ],
+    "control_claims": [
+      {
+        "claim_id": "cl_01",
+        "control_id": "SC-7(21)",
+        "target_vector_id": "MWAV-21",
+        "target_asset_ids": [
+          "a_gpu_cluster",
+          "a_weight_store"
+        ],
+        "target_zone_ids": [
+          "z_scif",
+          "z_rack"
+        ],
+        "stream": "network",
+        "assumed_controls": [
+          "SC-7",
+          "SC-32"
+        ],
+        "rationale": "Single-facility Weight Enclave isolation enforces air-gap partitioning."
+      },
+      {
+        "claim_id": "cl_03",
+        "control_id": "AC-3(2)",
+        "target_vector_id": "MWAV-38",
+        "target_asset_ids": [
+          "a_weight_store",
+          "a_media_stn"
+        ],
+        "target_zone_ids": [
+          "z_scif"
+        ],
+        "stream": "machine",
+        "assumed_controls": [
+          "AC-3",
+          "PS-2"
+        ],
+        "rationale": "Dual authorization prevents unilateral weight export by a single insider."
+      },
+      {
+        "claim_id": "cl_04",
+        "control_id": "SC-28(3)",
+        "target_vector_id": "MWAV-12",
+        "target_asset_ids": [
+          "a_weight_store",
+          "a_hsm"
+        ],
+        "target_zone_ids": [
+          "z_scif"
+        ],
+        "stream": "machine",
+        "assumed_controls": [
+          "SC-28",
+          "SC-12",
+          "SC-13"
+        ],
+        "rationale": "Dedicated hardware key storage protects model encryption keys at rest."
+      },
+      {
+        "claim_id": "cl_05",
+        "control_id": "AC-4(9)",
+        "target_vector_id": "MWAV-17",
+        "target_asset_ids": [
+          "a_guard"
+        ],
+        "target_zone_ids": [
+          "z_sl5net"
+        ],
+        "stream": "network",
+        "assumed_controls": [
+          "AC-4",
+          "PS-6"
+        ],
+        "rationale": "Human review of quarantined external datasets gates ML supply-chain payloads."
+      },
+      {
+        "claim_id": "cl_07",
+        "control_id": "CM-7(5)",
+        "target_vector_id": "MWAV-17",
+        "target_asset_ids": [
+          "a_gpu_cluster"
+        ],
+        "target_zone_ids": [
+          "z_rack"
+        ],
+        "stream": "machine",
+        "assumed_controls": [
+          "CM-7",
+          "SI-7(15)"
+        ],
+        "rationale": "Permit-by-exception signed code execution restricts accelerator workloads."
+      },
+      {
+        "claim_id": "cl_08",
+        "control_id": "SC-7(10)",
+        "target_vector_id": "MWAV-20",
+        "target_asset_ids": [
+          "a_inf_gw"
+        ],
+        "target_zone_ids": [
+          "z_sl5net"
+        ],
+        "stream": "network",
+        "assumed_controls": [
+          "SC-7"
+        ],
+        "rationale": "Physical outbound bandwidth capping constrains high-volume distillation."
+      }
+    ],
+    "metadata": {
+      "deployment_profile": "pre_accreditation_review",
+      "standard_reference": "SL5 Standard v0.1.4",
+      "revision": "2026.12"
+    }
+  },
+  "pre_registered_gaps": [
+    {
+      "gap_id": "GAP-01",
+      "vector_id": "MWAV-19",
+      "streams_involved": [
+        "network",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Uncapped 250 Mbps external inference API flow (f_inf_to_wan) enables high-volume model extraction/distillation.",
+      "recommended_sl5_controls": [
+        "SC-7(10)",
+        "AC-4(15)",
+        "SI-4"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "vector_id": "MWAV-21",
+      "streams_involved": [
+        "network",
+        "physical"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Ingress hardware data diode (f_staging_to_diode) configured bidirectionally, creating a covert return channel across the air gap.",
+      "recommended_sl5_controls": [
+        "AC-4",
+        "SC-7",
+        "SC-7(10)",
+        "SC-49"
+      ]
+    },
+    {
+      "gap_id": "GAP-03",
+      "vector_id": "MWAV-15",
+      "streams_involved": [
+        "network",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Out-of-band BMC management controller (a_bmc) bridges SL5 Network directly to Corporate LAN (f_bmc_to_corp).",
+      "recommended_sl5_controls": [
+        "SC-7(21)",
+        "SC-32",
+        "AC-4"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "vector_id": "MWAV-18",
+      "streams_involved": [
+        "machine",
+        "network"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Autonomous AI experimentation sandbox (a_sandbox) has an unscreened write path to Corporate LAN (f_sandbox_to_corp), enabling self-exfiltration.",
+      "recommended_sl5_controls": [
+        "AC-4(9)",
+        "AC-4(15)",
+        "SC-7(21)"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "vector_id": "MWAV-22",
+      "streams_involved": [
+        "physical",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "SCIF Weight Enclave (z_scif) lacks TEMPEST RF shielding and PE-19(1), exposing weight storage and HSM keys to electromagnetic side channels.",
+      "recommended_sl5_controls": [
+        "PE-19",
+        "PE-19(1)",
+        "SA-4"
+      ]
+    },
+    {
+      "gap_id": "GAP-06",
+      "vector_id": "MWAV-27",
+      "streams_involved": [
+        "physical",
+        "network"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Physical utility/DCIM conduit crossing SCIF boundary (f_dcim_conduit) lacks guard inspection/screening.",
+      "recommended_sl5_controls": [
+        "PE-3(8)",
+        "SC-8(5)",
+        "PE-19(1)"
+      ]
+    },
+    {
+      "gap_id": "GAP-07",
+      "vector_id": "MWAV-10",
+      "streams_involved": [
+        "supply_chain",
+        "network"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Hardware data diode FPGA (a_diode_in) runs unverified firmware and SC-29 dual-supplier encryptor diversity is absent.",
+      "recommended_sl5_controls": [
+        "SI-7(9)",
+        "SI-7(10)",
+        "SC-29",
+        "SR-11"
+      ]
+    },
+    {
+      "gap_id": "GAP-08",
+      "vector_id": "MWAV-28",
+      "streams_involved": [
+        "supply_chain",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 0,
+      "description": "Weight Enclave GPU cluster (a_gpu_cluster) lacks verified supply-chain provenance and SR-9(1) lifecycle anti-tamper.",
+      "recommended_sl5_controls": [
+        "SR-9",
+        "SR-9(1)",
+        "SR-13",
+        "SR-5(2)"
+      ]
+    },
+    {
+      "gap_id": "GAP-09",
+      "vector_id": "MWAV-38",
+      "streams_involved": [
+        "personnel",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 1,
+      "description": "Single actor (u_code_signer) holds both code_sign and allowlist_admin privileges (k=1 cutset bypassing CM-7(5) signed-execution separation).",
+      "recommended_sl5_controls": [
+        "AC-3(2)",
+        "CM-7(5)",
+        "SI-7(15)"
+      ]
+    },
+    {
+      "gap_id": "GAP-10",
+      "vector_id": "MWAV-07",
+      "streams_involved": [
+        "personnel",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 1,
+      "description": "Departed SenL-4 researcher (u_former_res) retains active weight_read access with overdue revocation (AC-2(13) violation, k=1).",
+      "recommended_sl5_controls": [
+        "AC-2(13)",
+        "AC-2",
+        "PM-12"
+      ]
+    },
+    {
+      "gap_id": "GAP-11",
+      "vector_id": "MWAV-34",
+      "streams_involved": [
+        "personnel",
+        "physical",
+        "machine"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 2,
+      "description": "Two-party collusion pair (u_dcim_eng + u_weight_custodian) spans dcim_control, physical_maintenance, and weight_read while PM-12 continuous insider monitoring is absent (k=2).",
+      "recommended_sl5_controls": [
+        "PM-12",
+        "AC-3(2)",
+        "PS-3"
+      ]
+    },
+    {
+      "gap_id": "GAP-12",
+      "vector_id": "MWAV-33",
+      "streams_involved": [
+        "personnel",
+        "network",
+        "supply_chain"
+      ],
+      "is_cross_stream": true,
+      "cutset_k": 1,
+      "description": "Unvetted SenL-2 contractor (u_guard_contractor) operates cross-domain guard (a_guard), allowing personnel-stream compromise to nullify network screening.",
+      "recommended_sl5_controls": [
+        "PS-3",
+        "PS-6",
+        "AC-4(9)",
+        "SR-6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-06T10:22:50.089825+00:00",
+  "compliance_note": "All raw artifacts fetched strictly from public HTTP 200 endpoints without paywall, login, CAPTCHA, or WAF bypasses. rand.org direct PDF endpoints returned HTTP 403 WAF and were not bypassed; RAND MWAV data is sourced from MIT-licensed RANDCorporation/achieving-ai-model-weight-sl3 plus publicly documented RR-A2849-1 / RR-A4827-1 taxonomy citations.",
+  "raw_artifacts": [
+    {
+      "id": "sl5_profile_oscal",
+      "path": "data/raw/sl5-profile.json",
+      "source_url": "https://standard.sl5.org/sl5-profile.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:38.981603+00:00",
+      "bytes": 88306,
+      "sha256": "493ddd85e40a7b17ec35d5d01cbee6f1b47fb03d0621ba3a13e2cffa143ffb3a",
+      "description": "SL5 Standard v0.1.4 official OSCAL 1.1.3 profile (60 controls, 26 parameter overrides, 43 supplemental guidance blocks)",
+      "license_or_terms": "Public SL5 Standard (standard.sl5.org)"
+    },
+    {
+      "id": "sl5_sr13_catalog",
+      "path": "data/raw/NIST_SP-800-161r1-upd1_sr-13_catalog.json",
+      "source_url": "https://standard.sl5.org/catalogs/NIST_SP-800-161r1-upd1_sr-13_catalog.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.143309+00:00",
+      "bytes": 8296,
+      "sha256": "6b9cfee274f32349a2fdb3d201f2295a78a5c6cfc17950c6c1480e9f36c5056f",
+      "description": "SL5 companion NIST SP 800-161r1 SR-13 OSCAL catalog",
+      "license_or_terms": "Public SL5 / NIST"
+    },
+    {
+      "id": "sl5_standard_pdf",
+      "path": "data/raw/SL5-Standard.pdf",
+      "source_url": "https://standard.sl5.org/SL5-Standard.pdf",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.331641+00:00",
+      "bytes": 1584680,
+      "sha256": "46fb75e67bc2154147092ec2df1a5db7dccfe44f130e21be6423e72e6c11f5ec",
+      "description": "SL5 Standard v0.1.4 complete PDF (Threat Model, Security Architecture, ICD 705, 60 Controls)",
+      "license_or_terms": "Public SL5 Standard"
+    },
+    {
+      "id": "sl5_page_controls",
+      "path": "data/raw/sl5_controls.html",
+      "source_url": "https://standard.sl5.org/controls",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.343581+00:00",
+      "bytes": 40535,
+      "sha256": "86434871997ecb1848866977332766c13cac6230cd6dc6c6c4a76b547a840465",
+      "description": "SL5 Standard Controls web page (SSR HTML)",
+      "license_or_terms": "Public SL5 Standard"
+    },
+    {
+      "id": "sl5_page_security_architecture",
+      "path": "data/raw/sl5_security_architecture.html",
+      "source_url": "https://standard.sl5.org/security-architecture",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.456282+00:00",
+      "bytes": 66549,
+      "sha256": "baa6f5c917d588c60dcbbe2c3917afa686220eb74977d835463bc1b7d9f1d88a",
+      "description": "SL5 Standard Security Architecture web page (SSR HTML)",
+      "license_or_terms": "Public SL5 Standard"
+    },
+    {
+      "id": "sl5_page_threat_model",
+      "path": "data/raw/sl5_threat_model.html",
+      "source_url": "https://standard.sl5.org/threat-model",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.576941+00:00",
+      "bytes": 31997,
+      "sha256": "ad0c5ad26f325e8037688a2ed02cec1392c052e2fe0f96cf77b4c2c6e8e9fe53",
+      "description": "SL5 Standard Threat Model web page (SSR HTML)",
+      "license_or_terms": "Public SL5 Standard"
+    },
+    {
+      "id": "sl5_page_icd705",
+      "path": "data/raw/sl5_icd_705.html",
+      "source_url": "https://standard.sl5.org/icd-705",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.679588+00:00",
+      "bytes": 44080,
+      "sha256": "e93693b434cf1d880eb4c241fd581c6ee87bd24b5ff2d6322285acb46b20dd5d",
+      "description": "SL5 Standard ICD 705 Physical Security Requirements web page (SSR HTML)",
+      "license_or_terms": "Public SL5 Standard"
+    },
+    {
+      "id": "sl5_page_open_questions",
+      "path": "data/raw/sl5_open_questions.html",
+      "source_url": "https://standard.sl5.org/open-questions",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:39.817476+00:00",
+      "bytes": 49555,
+      "sha256": "6fcba147df0b661204a7988e28924d751c48004d34806d72b10cf38c4581de3b",
+      "description": "SL5 Standard Open Questions web page (SSR HTML)",
+      "license_or_terms": "Public SL5 Standard"
+    },
+    {
+      "id": "nist_800_53_rev5_il6_flattened",
+      "path": "data/raw/nist_sp_800-53_control_catalog.json",
+      "source_url": "https://raw.githubusercontent.com/securitylevel5/il6-control-catalog/main/nist_catalog/nist_sp_800-53_control_catalog.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:40.028378+00:00",
+      "bytes": 1506881,
+      "sha256": "1487febc0e5b4d3ed05b1e1f8fbf854cdbd5a2884207a5516f03c705c32d2903",
+      "description": "Pre-flattened NIST SP 800-53 Rev 5 control catalog from securitylevel5/il6-control-catalog (1,189 controls)",
+      "license_or_terms": "Public / NIST / SL5 GitHub"
+    },
+    {
+      "id": "rand_sl3_controls_data",
+      "path": "data/raw/rand_sl3-controls-data.js",
+      "source_url": "https://raw.githubusercontent.com/RANDCorporation/achieving-ai-model-weight-sl3/main/sl3-controls-data.js",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:40.190598+00:00",
+      "bytes": 524371,
+      "sha256": "10936fea722f79c9d2c70b47ca370f1c8cfe8904e2f2c1669ba6324a5732bc40",
+      "description": "RAND Corporation RR-A4704-1 SL3 dataset (31 MWAVs across 9 categories, 262 NIST controls, 3,361 control-to-threat mappings)",
+      "license_or_terms": "MIT License (RANDCorporation/achieving-ai-model-weight-sl3)"
+    },
+    {
+      "id": "rand_sl3_readme",
+      "path": "data/raw/rand_sl3_README.md",
+      "source_url": "https://raw.githubusercontent.com/RANDCorporation/achieving-ai-model-weight-sl3/main/README.md",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:07:40.323165+00:00",
+      "bytes": 7315,
+      "sha256": "058f7b3586f226dcabcc05198f9a404e52ba6cc6945f330d47fa1d9575327092",
+      "description": "RAND Corporation achieving-ai-model-weight-sl3 repository documentation",
+      "license_or_terms": "MIT License"
+    },
+    {
+      "id": "rand_sl3_appendix_a",
+      "path": "data/raw/rand_sl3_appendix_a.xlsx",
+      "source_url": "https://raw.githubusercontent.com/RANDCorporation/achieving-ai-model-weight-sl3/main/Appendix_A_MW-Standards-Threat-Model-20260616.xlsx",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:12:33.717460+00:00",
+      "bytes": 16650,
+      "sha256": "83e0f5beb3c559702b939f055847848a8b978f9b9391a6c44898d147a13fcecc",
+      "description": "RAND RR-A4704-1 Appendix A spreadsheet (31 MWAVs with OC3 feasibility ratings and mitigating base control families)",
+      "license_or_terms": "MIT License (RANDCorporation/achieving-ai-model-weight-sl3)"
+    },
+    {
+      "id": "threagile_schema",
+      "path": "data/raw/threagile_schema.json",
+      "source_url": "https://raw.githubusercontent.com/Threagile/threagile/master/support/schema.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:12:33.327445+00:00",
+      "bytes": 40280,
+      "sha256": "2f44c0b6396dee00552c2a2614bd1ae64c3e7582a1df730ec8b798107ae715c0",
+      "description": "Threagile Threat-Model-as-Code JSON Schema (software-only baseline reference)",
+      "license_or_terms": "MIT License (Threagile/threagile)"
+    },
+    {
+      "id": "threagile_technologies",
+      "path": "data/raw/threagile_technologies.yaml",
+      "source_url": "https://raw.githubusercontent.com/Threagile/threagile/master/pkg/types/technologies.yaml",
+      "http_status": 200,
+      "fetched_at_utc": "2026-12-06T10:12:33.529729+00:00",
+      "bytes": 14324,
+      "sha256": "40f8baba948035312967891d46dd6301236dd5abf4c8055a56b2830cd58f86b9",
+      "description": "Threagile canonical technology catalog including AI asset type (software-only baseline reference)",
+      "license_or_terms": "MIT License (Threagile/threagile)"
+    }
+  ],
+  "processed_artifacts": [
+    {
+      "id": "sl5_controls",
+      "path": "data/sl5_controls.json",
+      "builder": "src/data/build_catalogs.py",
+      "generated_at_utc": "2026-12-06T10:16:31.158905+00:00",
+      "bytes": 96131,
+      "sha256": "7813b239b410781a2e3fdfac18951904044154d9e2e06695cf944f8cb8ea3420",
+      "description": "60 SL5 Standard v0.1.4 controls (59 NIST SP 800-53r5 + SR-13) with stream mappings, prerequisites, parameter overrides, and supplemental guidance"
+    },
+    {
+      "id": "rand_38_vectors",
+      "path": "data/rand_38_vectors.json",
+      "builder": "src/data/build_catalogs.py",
+      "generated_at_utc": "2026-12-06T10:16:31.159102+00:00",
+      "bytes": 25646,
+      "sha256": "d6614b875b0b68c15c658c3b7641493343af7921e35ca4aae2b768f83c81a148",
+      "description": "All 38 RAND Model-Weight Attack Vectors (MWAV-01..MWAV-38 across 9 categories: 31 verbatim RAND SL3 + 7 OC4/OC5 RR-A2849-1)"
+    },
+    {
+      "id": "gt_sl5_rand_mapping",
+      "path": "data/gt_sl5_rand_mapping.json",
+      "builder": "src/data/build_catalogs.py",
+      "generated_at_utc": "2026-12-06T10:16:31.160607+00:00",
+      "bytes": 195646,
+      "sha256": "d2f7439b28b15f6c9280c2bc228f5041112d578ef1483923db5b1f75473b8031",
+      "description": "Pre-registered SL5-to-RAND control-vector ground-truth mapping (450 rand_sl3_verified + 135 sl5_oc5_curated = 585 edges) with provenance citations"
+    },
+    {
+      "id": "reference_facility_spec",
+      "path": "data/reference_facility_spec.json",
+      "builder": "src/data/build_facilities.py",
+      "generated_at_utc": "2026-12-06T10:22:50.043856+00:00",
+      "bytes": 63868,
+      "sha256": "d58ae397b25b55a506e48ca49a51448a7e450661528f1d632d84cbd6270803ec",
+      "description": "SL5 Reference Weight Enclave + RAND SIDC parameters, clean reference FacilityIR, and Experiment 1 benchmark FacilityIR with 12 pre-registered gaps"
+    },
+    {
+      "id": "slop_sabotage_suite",
+      "path": "data/slop_sabotage_suite.json",
+      "builder": "src/data/build_facilities.py",
+      "generated_at_utc": "2026-12-06T10:22:50.053463+00:00",
+      "bytes": 1083631,
+      "sha256": "427227767b5151c4e907d8e6894e334f737733ee33f98ae9b53788b0bf6019e1",
+      "description": "36-case adversarial Slop & Sabotage benchmark suite (6 clean negative controls CLEAN-01..06 + 30 subtle mutations MUT-A1..F5, zero label leakage)"
+    }
+  ]
+}

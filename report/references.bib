@@ -1,0 +1,523 @@
+% SL5-Verify Verified Bibliography
+% Apart Research & Security Level 5 (SL5) Hackathon (December 4-6, 2026)
+% Every entry below was verified against live public sources (HTTP 200) on 2026-12-06.
+% Note: rand.org returns HTTP 403 to automated requests; RAND DOIs are verified via the
+% official CrossRef REST API (and GitHub for RR-A4704-1) without bypassing any access control.
+
+% ============================================================================
+% CLUSTER 1: Frontier AI Security Standards & Weight Protection
+% ============================================================================
+
+% verified_url: https://standard.sl5.org/sl5-profile.json
+% verified_url_alt: https://arxiv.org/abs/2605.08449
+@techreport{thiergart2026sl5,
+  author       = {Thiergart, Lisa and Tzfati, Yoav and Wagstaff, Peter and Guy and Cosio, Luis and Reiner, Philip},
+  title        = {{SL5} Standard for {AI} Security},
+  institution  = {Security Level 5 (SL5) Task Force},
+  year         = {2026},
+  month        = dec,
+  note         = {Version 0.1.4 (updated December 3, 2026; 60 controls across 12 families, OSCAL 1.1.3 profile at standard.sl5.org/sl5-profile.json; v0.1 preprint arXiv:2605.08449)},
+  url          = {https://standard.sl5.org/}
+}
+
+% verified_url: https://api.crossref.org/works/10.7249/RRA2849-1
+@techreport{nevo2024weights,
+  author       = {Nevo, Sella and Lahav, Dan and Karpur, Ajay and Bar-On, Yogev and Bradley, Henry Alexander and Alstott, Jeff},
+  title        = {Securing {AI} Model Weights: Preventing Theft and Misuse of Frontier Models},
+  institution  = {RAND Corporation},
+  number       = {RR-A2849-1},
+  year         = {2024},
+  month        = may,
+  doi          = {10.7249/RRA2849-1},
+  url          = {https://www.rand.org/pubs/research_reports/RRA2849-1.html}
+}
+
+% verified_url: https://github.com/RANDCorporation/achieving-ai-model-weight-sl3
+% verified_url_alt: https://api.crossref.org/works/10.7249/RRA4704-1
+@techreport{aguirre2026sl3,
+  author       = {Aguirre, Jair and Robertson, Phillip and Comer, Steven F. and Malone, Matthew J. and Hurd, Wesley},
+  title        = {Achieving {AI} Model Weight Security Level 3 ({SL3})},
+  institution  = {RAND Corporation},
+  number       = {RR-A4704-1},
+  year         = {2026},
+  month        = aug,
+  doi          = {10.7249/RRA4704-1},
+  note         = {MIT-licensed control-to-threat dataset (262 NIST SP 800-53r5 controls, 31 MWAVs, 3,361 mappings) at https://github.com/RANDCorporation/achieving-ai-model-weight-sl3},
+  url          = {https://github.com/RANDCorporation/achieving-ai-model-weight-sl3}
+}
+
+% verified_url: https://api.crossref.org/works/10.7249/RRA4827-1
+@techreport{comer2026sidc,
+  author       = {Comer, Steven F. and Pavela, Hunter and Gandhi, Varun and Siler-Evans, Kyle and Devendorf, Erich and Kelley, Ben and Gimbi, James and Aguirre, Jair and Kulp, Gabriel and Stalczynski, Mark and Malone, Matthew J.},
+  title        = {Secure Inference Data Centers: A Vertically Integrated Strategy for Security Engineering},
+  institution  = {RAND Corporation},
+  number       = {RR-A4827-1},
+  year         = {2026},
+  month        = aug,
+  doi          = {10.7249/RRA4827-1},
+  url          = {https://www.rand.org/pubs/research_reports/RRA4827-1.html}
+}
+
+% verified_url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+% verified_url_alt: https://api.crossref.org/works/10.6028/NIST.SP.800-53r5
+@techreport{nist2020sp80053r5,
+  author       = {{Joint Task Force Interagency Working Group}},
+  title        = {Security and Privacy Controls for Information Systems and Organizations},
+  institution  = {National Institute of Standards and Technology (NIST)},
+  number       = {NIST Special Publication 800-53, Revision 5},
+  year         = {2020},
+  month        = sep,
+  doi          = {10.6028/NIST.SP.800-53r5},
+  url          = {https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final}
+}
+
+% verified_url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+% verified_url_alt: https://api.crossref.org/works/10.6028/NIST.SP.800-161r1-upd1
+@techreport{boyens2022sp800161r1,
+  author       = {Boyens, Jon and Smith, Angela and Bartol, Nadya and Winkler, Kris and Holbrook, Alex and Fallon, Matthew},
+  title        = {Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations},
+  institution  = {National Institute of Standards and Technology (NIST)},
+  number       = {NIST Special Publication 800-161, Revision 1 (Update 1)},
+  year         = {2022},
+  month        = may,
+  note         = {Updated November 2024; source of SR-13 imported by SL5 v0.1.4},
+  doi          = {10.6028/NIST.SP.800-161r1-upd1},
+  url          = {https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final}
+}
+
+% verified_url: https://standard.sl5.org/icd-705
+@misc{odni2010icd705,
+  author       = {{Office of the Director of National Intelligence (ODNI)}},
+  title        = {Intelligence Community Directive 705 ({ICD} 705): Sensitive Compartmented Information Facilities, and Intelligence Community Standard 705-1 ({ICS} 705-1): Physical and Technical Security Standards for Sensitive Compartmented Information Facilities},
+  howpublished = {U.S. Intelligence Community Policy Directive and Standard},
+  year         = {2010},
+  note         = {ICD 705 effective May 26, 2010; ICS 705-1 effective September 17, 2010; SL5-adapted facility requirements documented at https://standard.sl5.org/icd-705},
+  url          = {https://standard.sl5.org/icd-705}
+}
+
+% verified_url: https://arxiv.org/abs/2607.26069
+@misc{gekker2026priorities,
+  author       = {Gekker, Gil and Steratore, Rachel and Smith, Everett and Brass-Gershovich, Asher and Gandhi, Varun and Nichols, Nicole and Bolina, Vijay and Shlegeris, Buck and Einstein, Lisa and Lahav, Dan and Nevo, Omer and Nevo, Sella},
+  title        = {{AI} Security Priorities: A Field-Wide Agenda},
+  year         = {2026},
+  month        = jun,
+  eprint       = {2607.26069},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2607.26069}
+}
+
+% ============================================================================
+% CLUSTER 2: LLM Threat Modelling & CTI Reliability
+% ============================================================================
+
+% verified_url: https://arxiv.org/abs/2605.10808
+@misc{pourhanifeh2026domain,
+  author       = {Pourhanifeh, Saba and AbdulGhaffar, AbdulAziz and Matrawy, Ashraf},
+  title        = {Threat Modelling using Domain-Adapted Language Models: Empirical Evaluation and Insights},
+  year         = {2026},
+  month        = may,
+  eprint       = {2605.10808},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2605.10808}
+}
+
+% verified_url: https://arxiv.org/abs/2503.23175
+% verified_url_alt: https://api.crossref.org/works/10.1007/978-3-032-00627-1_17
+@inproceedings{mezzi2025unreliable,
+  author       = {Mezzi, Emanuele and Massacci, Fabio and Tuma, Katja},
+  title        = {Large Language Models Are Unreliable for Cyber Threat Intelligence},
+  booktitle    = {Availability, Reliability and Security (ARES 2025)},
+  series       = {Lecture Notes in Computer Science},
+  pages        = {343--364},
+  publisher    = {Springer},
+  year         = {2025},
+  doi          = {10.1007/978-3-032-00627-1_17},
+  eprint       = {2503.23175},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2503.23175}
+}
+
+% verified_url: https://arxiv.org/abs/2304.01246
+% verified_url_alt: https://api.crossref.org/works/10.1016/j.mlwa.2025.100622
+@article{qi2025stpa,
+  author       = {Qi, Yi and Zhao, Xingyu and Khastgir, Siddartha and Huang, Xiaowei},
+  title        = {Safety Analysis in the Era of Large Language Models: A Case Study of {STPA} using {ChatGPT}},
+  journal      = {Machine Learning with Applications},
+  volume       = {19},
+  pages        = {100622},
+  year         = {2025},
+  month        = mar,
+  publisher    = {Elsevier},
+  doi          = {10.1016/j.mlwa.2025.100622},
+  eprint       = {2304.01246},
+  archivePrefix= {arXiv},
+  url          = {https://arxiv.org/abs/2304.01246}
+}
+
+% verified_url: https://arxiv.org/abs/2505.04101
+@misc{abdulghaffar2025stride,
+  author       = {AbdulGhaffar, AbdulAziz and Matrawy, Ashraf},
+  title        = {{LLMs}' Suitability for Network Security: A Case Study of {STRIDE} Threat Modeling},
+  year         = {2025},
+  month        = may,
+  eprint       = {2505.04101},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2505.04101}
+}
+
+% verified_url: https://proceedings.neurips.cc/paper_files/paper/2024/hash/5acd3c628aa1819fbf07c39ef73e7285-Abstract.html
+% verified_url_alt: https://arxiv.org/abs/2406.07599
+@inproceedings{alam2024ctibench,
+  author       = {Alam, Md Tanvirul and Bhusal, Dipkamal and Nguyen, Le and Rastogi, Nidhi},
+  title        = {{CTIBench}: A Benchmark for Evaluating {LLMs} in Cyber Threat Intelligence},
+  booktitle    = {Advances in Neural Information Processing Systems (NeurIPS 2024), Datasets and Benchmarks Track},
+  volume       = {37},
+  year         = {2024},
+  doi          = {10.52202/079017-1607},
+  eprint       = {2406.07599},
+  archivePrefix= {arXiv},
+  url          = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/5acd3c628aa1819fbf07c39ef73e7285-Abstract.html}
+}
+
+% verified_url: https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf
+@techreport{anthropic2025espionage,
+  author       = {{Anthropic Threat Intelligence}},
+  title        = {Disrupting the First Reported {AI}-Orchestrated Cyber Espionage Campaign},
+  institution  = {Anthropic},
+  year         = {2025},
+  month        = nov,
+  note         = {Full report (14 pp., November 2025; GTG-1002 campaign)},
+  url          = {https://www.anthropic.com/news/disrupting-AI-espionage}
+}
+
+% verified_url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+@misc{gtig2025aitools,
+  author       = {{Google Threat Intelligence Group (GTIG)}},
+  title        = {{GTIG} {AI} Threat Tracker: Advances in Threat Actor Usage of {AI} Tools},
+  howpublished = {Google Cloud Threat Intelligence Blog},
+  year         = {2025},
+  month        = nov,
+  note         = {Published November 5, 2025},
+  url          = {https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools}
+}
+
+% verified_url: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+@misc{gtig2026distillation,
+  author       = {{Google Threat Intelligence Group (GTIG)}},
+  title        = {{GTIG} {AI} Threat Tracker: Distillation, Experimentation, and (Continued) Integration of {AI} for Adversarial Use},
+  howpublished = {Google Cloud Threat Intelligence Blog},
+  year         = {2026},
+  month        = feb,
+  note         = {Published February 12, 2026},
+  url          = {https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use}
+}
+
+% verified_url: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+@misc{gtig2026agentic,
+  author       = {{Google Threat Intelligence Group (GTIG)}},
+  title        = {{GTIG} {AI} Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold},
+  howpublished = {Google Cloud Threat Intelligence Blog},
+  year         = {2026},
+  month        = nov,
+  note         = {Published November 16, 2026},
+  url          = {https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold}
+}
+
+% verified_url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a
+@techreport{cisa2025aa25239a,
+  author       = {{Cybersecurity and Infrastructure Security Agency (CISA)} and {Federal Bureau of Investigation (FBI)} and {National Security Agency (NSA)} and {International Partners}},
+  title        = {Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide to Feed Global Espionage System},
+  institution  = {Cybersecurity and Infrastructure Security Agency (CISA)},
+  number       = {Joint Cybersecurity Advisory AA25-239A},
+  year         = {2025},
+  month        = aug,
+  note         = {Released August 27, 2025; revised September 3, 2025; Salt Typhoon / GhostEmperor cluster; STIX bundle contains 44 attack patterns, 11 malware families, 6 CVEs, and 93 indicators},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a}
+}
+
+% ============================================================================
+% CLUSTER 3: Whole-System Safety/Security & Formal Verification
+% ============================================================================
+
+% verified_url: https://api.crossref.org/works/10.1145/2556938
+@article{young2014stpasec,
+  author       = {Young, William and Leveson, Nancy G.},
+  title        = {An Integrated Approach to Safety and Security Based on Systems Theory},
+  journal      = {Communications of the ACM},
+  volume       = {57},
+  number       = {2},
+  pages        = {31--35},
+  year         = {2014},
+  month        = feb,
+  publisher    = {ACM},
+  doi          = {10.1145/2556938}
+}
+
+% verified_url: https://api.crossref.org/works/10.7551/mitpress/8179.001.0001
+@book{leveson2012safer,
+  author       = {Leveson, Nancy G.},
+  title        = {Engineering a Safer World: Systems Thinking Applied to Safety},
+  publisher    = {The MIT Press},
+  year         = {2012},
+  month        = jan,
+  doi          = {10.7551/mitpress/8179.001.0001}
+}
+
+% verified_url: https://nautilus.org/napsnet/napsnet-special-reports/an-engineering-perspective-on-avoiding-inadvertent-nuclear-war/
+@techreport{leveson2019nuclear,
+  author       = {Leveson, Nancy G.},
+  title        = {An Engineering Perspective on Avoiding Inadvertent Nuclear War},
+  institution  = {Nautilus Institute for Security and Sustainability},
+  type         = {NAPSNet Special Report},
+  year         = {2019},
+  month        = jul,
+  note         = {Published July 25, 2019; includes Appendix A case study on STPA applied to the U.S. Ballistic Missile Defense System},
+  url          = {https://nautilus.org/napsnet/napsnet-special-reports/an-engineering-perspective-on-avoiding-inadvertent-nuclear-war/}
+}
+
+% verified_url: https://www.nrc.gov/docs/ML2417/ML24177A278.pdf
+@techreport{thomas2012nrc,
+  author       = {Thomas, John and de Lemos, Francisco Luiz and Leveson, Nancy G.},
+  title        = {Evaluating the Safety of Digital Instrumentation and Control Systems in Nuclear Power Plants},
+  institution  = {Massachusetts Institute of Technology / U.S. Nuclear Regulatory Commission},
+  number       = {Research Report NRC-HQ-11-6-04-0060 (ADAMS ML24177A278)},
+  year         = {2012},
+  month        = nov,
+  url          = {https://www.nrc.gov/docs/ML2417/ML24177A278.pdf}
+}
+
+% verified_url: https://www.schneier.com/academic/archives/1999/12/attack_trees.html
+@article{schneier1999attacktrees,
+  author       = {Schneier, Bruce},
+  title        = {Attack Trees},
+  journal      = {Dr. Dobb's Journal},
+  volume       = {24},
+  number       = {12},
+  pages        = {21--29},
+  year         = {1999},
+  month        = dec,
+  url          = {https://www.schneier.com/academic/archives/1999/12/attack_trees.html}
+}
+
+% verified_url: https://github.com/Threagile/threagile
+% verified_url_alt: https://www.threagile.io/
+@misc{schneider2020threagile,
+  author       = {Schneider, Christian},
+  title        = {Threagile: Agile Threat Modeling Toolkit},
+  howpublished = {Open-Source Software (MIT License)},
+  year         = {2020},
+  note         = {YAML-based Threat-Model-as-Code toolkit with 42 built-in risk rules; https://www.threagile.io/},
+  url          = {https://github.com/Threagile/threagile}
+}
+
+% verified_url: https://raw.githubusercontent.com/kubernetes/sig-security/main/sig-security-external-audit/security-audit-2019/findings/Kubernetes%20Threat%20Model.pdf
+@techreport{edwards2019k8s,
+  author       = {Edwards, Stefan},
+  title        = {Kubernetes Threat Model},
+  institution  = {Trail of Bits (Prepared for Cloud Native Computing Foundation and Kubernetes Security WG)},
+  year         = {2019},
+  month        = jun,
+  note         = {June 28, 2019; 56 pp., 8 scoped components, 6 control families, 17 findings},
+  url          = {https://raw.githubusercontent.com/kubernetes/sig-security/main/sig-security-external-audit/security-audit-2019/findings/Kubernetes%20Threat%20Model.pdf}
+}
+
+% verified_url: https://api.crossref.org/works/10.1007/978-3-540-78800-3_24
+@inproceedings{demoura2008z3,
+  author       = {de Moura, Leonardo and Bj{\o}rner, Nikolaj},
+  title        = {{Z3}: An Efficient {SMT} Solver},
+  booktitle    = {Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008)},
+  series       = {Lecture Notes in Computer Science},
+  pages        = {337--340},
+  publisher    = {Springer},
+  year         = {2008},
+  doi          = {10.1007/978-3-540-78800-3_24}
+}
+
+% verified_url: https://api.crossref.org/works/10.1145/263699.263712
+@inproceedings{necula1997pcc,
+  author       = {Necula, George C.},
+  title        = {Proof-Carrying Code},
+  booktitle    = {Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL '97)},
+  pages        = {106--119},
+  publisher    = {ACM},
+  year         = {1997},
+  doi          = {10.1145/263699.263712}
+}
+
+% verified_url: https://owaspglobalappsecusa2026.sched.com/event/2WrDU/owasp-by-design-from-terraform-plan-to-attack-paths-pytm-threat-modeling-in-cicd-with-llms-on-a-leash
+@misc{annaladasu2026pytm,
+  author       = {Annaladasu, Raj},
+  title        = {{OWASP} by Design: From {Terraform} Plan to Attack Paths: {PyTM} Threat Modeling in {CI/CD} with {LLMs} on a Leash},
+  howpublished = {Presentation at OWASP Global AppSec USA 2026 (San Francisco, CA)},
+  year         = {2026},
+  month        = nov,
+  note         = {November 5, 2026; deterministic Terraform-to-PyTM typed attack-path pipeline restricting LLMs to evidence-backed explanatory annotations},
+  url          = {https://owaspglobalappsecusa2026.sched.com/event/2WrDU/owasp-by-design-from-terraform-plan-to-attack-paths-pytm-threat-modeling-in-cicd-with-llms-on-a-leash}
+}
+
+% ============================================================================
+% CLUSTER 4: Multi-Agent Verification, Neurosymbolic Attack Graphs & Formal Slop/Sabotage Detection
+% ============================================================================
+
+% verified_url: https://arxiv.org/abs/2608.20966
+@misc{malacaria2026fragile,
+  author       = {Malacaria, Pasquale and Zhang, Yunxiao},
+  title        = {Structured but Fragile: On the Limits of {LLMs} in Cybersecurity Decision-Making},
+  year         = {2026},
+  month        = aug,
+  eprint       = {2608.20966},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2608.20966}
+}
+
+% verified_url: https://arxiv.org/abs/2609.15523
+@misc{stevanovic2026mulval,
+  author       = {Stevanovic, Oliver and Wachter, Jasmin},
+  title        = {Automating Attack Graph Construction for Agentic Pentesting: Towards Neuro-Symbolic Vulnerability Hunting},
+  year         = {2026},
+  month        = sep,
+  eprint       = {2609.15523},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2609.15523}
+}
+
+% verified_url: https://arxiv.org/abs/2603.20449
+@misc{winston2026solver,
+  author       = {Winston, Cailin and Winston, Claris and Just, Ren{\'e}},
+  title        = {Solver-Aided Verification of Policy Compliance in Tool-Augmented {LLM} Agents},
+  year         = {2026},
+  month        = mar,
+  eprint       = {2603.20449},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.SE},
+  url          = {https://arxiv.org/abs/2603.20449}
+}
+
+% verified_url: https://arxiv.org/abs/2604.05292
+@misc{blain2026broken,
+  author       = {Blain, Dominik and Noiseux, Maxime},
+  title        = {Broken by Default: A Formal Verification Study of Security Vulnerabilities in {AI}-Generated Code},
+  year         = {2026},
+  month        = apr,
+  eprint       = {2604.05292},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2604.05292}
+}
+
+% verified_url: https://arxiv.org/abs/2502.05714
+@inproceedings{dougherty2025fvapps,
+  author       = {Dougherty, Quinn and Mehta, Ronak},
+  title        = {Proving the Coding Interview: A Benchmark for Formally Verified Code Generation},
+  booktitle    = {Proceedings of the 2025 LLM4Code Workshop at ICSE 2025},
+  year         = {2025},
+  eprint       = {2502.05714},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LO},
+  url          = {https://arxiv.org/abs/2502.05714}
+}
+
+% verified_url: https://arxiv.org/abs/2505.06821
+@inproceedings{saha2025threatlens,
+  author       = {Saha, Dipayan and Al Shaikh, Hasan and Tarek, Shams and Farahmandi, Farimah},
+  title        = {{ThreatLens}: {LLM}-Guided Threat Modeling and Test Plan Generation for Hardware Security Verification},
+  booktitle    = {Proceedings of the IEEE VLSI Test Symposium (VTS 2025)},
+  year         = {2025},
+  eprint       = {2505.06821},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2505.06821}
+}
+
+% verified_url: https://arxiv.org/abs/2502.10931
+@misc{udeshi2025dcipher,
+  author       = {Udeshi, Meet and Shao, Minghao and Xi, Haoran and Rani, Nanda and Milner, Kimberly and Putrevu, Venkata Sai Charan and Dolan-Gavitt, Brendan and Shukla, Sandeep Kumar and Krishnamurthy, Prashanth and Khorrami, Farshad and Karri, Ramesh and Shafique, Muhammad},
+  title        = {{D-CIPHER}: Dynamic Collaborative Intelligent Multi-Agent System with Planner and Heterogeneous Executors for Offensive Security},
+  year         = {2025},
+  month        = feb,
+  eprint       = {2502.10931},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  url          = {https://arxiv.org/abs/2502.10931}
+}
+
+% verified_url: https://arxiv.org/abs/2312.06942
+@inproceedings{greenblatt2024aicontrol,
+  author       = {Greenblatt, Ryan and Shlegeris, Buck and Sachan, Kshitij and Roger, Fabien},
+  title        = {{AI} Control: Improving Safety Despite Intentional Subversion},
+  booktitle    = {Proceedings of the 41st International Conference on Machine Learning (ICML 2024)},
+  year         = {2024},
+  eprint       = {2312.06942},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2312.06942}
+}
+
+% ============================================================================
+% CLUSTER 5: SL5 Domain Deep-Dive & Formal Neurosymbolic Verification (2025-2026)
+% ============================================================================
+
+% verified_url: https://arxiv.org/abs/2601.01296
+@misc{brown2026compression,
+  author       = {Brown, Davis and Rivera, Juan-Pablo and Hendrycks, Dan and Mazeika, Mantas},
+  title        = {Aggressive Compression Enables {LLM} Weight Theft},
+  year         = {2026},
+  month        = jan,
+  eprint       = {2601.01296},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CR},
+  note         = {Cited as Reference [31] in SL5 Standard v0.1.4 Appendix A (16x--100x exfiltration-tailored weight compression)},
+  url          = {https://arxiv.org/abs/2601.01296}
+}
+
+% verified_url: https://sl5.org/pdfs/SL5_NOVEL-RECOMMENDATIONS.pdf
+@techreport{thiergart2025novel,
+  author       = {Thiergart, Lisa and Cosio, Luis and Tzfati, Yoav and Wagstaff, Peter and Guy and Reiner, Philip},
+  title        = {{SL5} Novel Recommendations: Preliminary Draft (Supply Chain, Network, Machine, Physical, and Personnel Security)},
+  institution  = {Security Level 5 (SL5) Task Force},
+  year         = {2025},
+  month        = nov,
+  note         = {56-page consolidated report and 5 domain memos (25 novel SL5 recommendations) at https://sl5.org/pdfs/SL5\_NOVEL-RECOMMENDATIONS.pdf},
+  url          = {https://sl5.org/pdfs/SL5_NOVEL-RECOMMENDATIONS.pdf}
+}
+
+% verified_url: https://arxiv.org/abs/2510.09462
+@misc{terekhov2025adaptive,
+  author       = {Terekhov, Mikhail and Panfilov, Alexander and Dzenhaliou, Daniil and Gulcehre, Caglar and Andriushchenko, Maksym and Prabhu, Ameya and Geiping, Jonas},
+  title        = {Adaptive Attacks on Trusted Monitors Subvert {AI} Control Protocols},
+  year         = {2025},
+  month        = oct,
+  eprint       = {2510.09462},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.LG},
+  url          = {https://arxiv.org/abs/2510.09462}
+}
+
+% verified_url: https://arxiv.org/abs/2601.20055
+@misc{singh2026verge,
+  author       = {Singh, Vikash and Cassel, Darion and Weir, Nathaniel and Feng, Nick and Bayless, Sam},
+  title        = {{VERGE}: Formal Refinement and Guidance Engine for Verifiable {LLM} Reasoning},
+  year         = {2026},
+  month        = jan,
+  eprint       = {2601.20055},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CL},
+  url          = {https://arxiv.org/abs/2601.20055}
+}
+
+% verified_url: https://arxiv.org/abs/2607.03656
+@misc{vatsa2026autocedar,
+  author       = {Vatsa, Adarsh and Shome, Sachi and Zhou, Yingming and Eiers, William},
+  title        = {{AutoCedar}: An Agentic Framework for Verifier-Guided Access Control Policy Synthesis},
+  year         = {2026},
+  month        = jul,
+  eprint       = {2607.03656},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.SE},
+  url          = {https://arxiv.org/abs/2607.03656}
+}

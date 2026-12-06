@@ -1,0 +1,530 @@
+[
+  {
+    "vector_id": "MWAV-01",
+    "title": "Exploiting vulnerabilities for which a patch exists (attacking non-updated software)",
+    "category_id": 1,
+    "category_name": "Running Unauthorized Code",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC1",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Exploiting known, patched software vulnerabilities on unpatched systems hosting or adjacent to model weights. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-02",
+    "title": "Exploiting reported but not (fully) patched vulnerabilities",
+    "category_id": 1,
+    "category_name": "Running Unauthorized Code",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Exploiting publicly disclosed vulnerabilities before patches are deployed or fully remediated across infrastructure. (RAND SL3 Appendix A OC3 feasibility rating: 3/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-03",
+    "title": "Finding and exploiting individual zero-days",
+    "category_id": 1,
+    "category_name": "Running Unauthorized Code",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Discovering and exploiting individual zero-day vulnerabilities to achieve unauthorized code execution. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-04",
+    "title": "Direct access to zero-days at scale",
+    "category_id": 1,
+    "category_name": "Running Unauthorized Code",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Leveraging stockpiled or rapidly acquired zero-day exploits at scale across multiple defense layers. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-05",
+    "title": "Social engineering",
+    "category_id": 2,
+    "category_name": "Compromising Existing Credentials",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC1",
+    "relevant_streams": [
+      "personnel",
+      "machine"
+    ],
+    "description": "Manipulating personnel via phishing, pretexting, or social engineering to obtain valid credentials or access. (RAND SL3 Appendix A OC3 feasibility rating: 5/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-06",
+    "title": "Password brute-forcing and cracking",
+    "category_id": 2,
+    "category_name": "Compromising Existing Credentials",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC1",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Obtaining authentication credentials via password spraying, brute-forcing, or offline hash cracking. (RAND SL3 Appendix A OC3 feasibility rating: 3/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-07",
+    "title": "Exploitation of exposed credentials",
+    "category_id": 2,
+    "category_name": "Compromising Existing Credentials",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC1",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Harvesting accidentally exposed secrets, API tokens, SSH keys, or credentials from repos, logs, or configs. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-08",
+    "title": "Expanding illegitimate access (e.g., escalating privileges)",
+    "category_id": 2,
+    "category_name": "Compromising Existing Credentials",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Escalating privileges or moving laterally from an initial foothold to reach weight-bearing infrastructure. (RAND SL3 Appendix A OC3 feasibility rating: 5/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-09",
+    "title": "Encryption / authentication vulnerabilities (in the access control system)",
+    "category_id": 3,
+    "category_name": "Undermining the Access Control System Itself",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Exploiting cryptographic or authentication protocol flaws inside the access control system itself. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-10",
+    "title": "Intentional backdoors in algorithms, protocols, or products",
+    "category_id": 3,
+    "category_name": "Undermining the Access Control System Itself",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "supply_chain",
+      "machine",
+      "network"
+    ],
+    "description": "Exploiting intentional backdoors inserted into cryptographic algorithms, security protocols, or commercial security products (RAND RR-A2849-1 OC4/OC5 vector).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-11",
+    "title": "Code vulnerabilities (in the access control system)",
+    "category_id": 3,
+    "category_name": "Undermining the Access Control System Itself",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Exploiting implementation bugs inside identity, authorization, or policy-enforcement code. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-12",
+    "title": "Access to secret material undermining a protocol",
+    "category_id": 3,
+    "category_name": "Undermining the Access Control System Itself",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "machine",
+      "physical"
+    ],
+    "description": "Compromising root keys, signing secrets, or PKI material that undermines trust in the access-control protocol. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-13",
+    "title": "Incorrect configuration or security policy implementation",
+    "category_id": 4,
+    "category_name": "Bypassing Primary Security System Altogether",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC1",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Exploiting misconfigured firewalls, IAM policies, enclave boundaries, or incomplete security policy rollout. (RAND SL3 Appendix A OC3 feasibility rating: 3/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-14",
+    "title": "Additional (less secure) copies of sensitive data",
+    "category_id": 4,
+    "category_name": "Bypassing Primary Security System Altogether",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Exfiltrating shadow checkpoints, backups, debug dumps, or staging copies stored outside primary weight enclaves. (RAND SL3 Appendix A OC3 feasibility rating: 3/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-15",
+    "title": "Alternative (less secure) authentication or access schemes",
+    "category_id": 4,
+    "category_name": "Bypassing Primary Security System Altogether",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Bypassing hardened primary access paths via legacy debug interfaces, OOB management, or weaker fallback auth. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-16",
+    "title": "Discovering existing vulnerabilities in the ML stack",
+    "category_id": 5,
+    "category_name": "AI-Specific Attack Vectors",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "machine",
+      "supply_chain"
+    ],
+    "description": "Exploiting software bugs in ML frameworks, GPU drivers, serialization formats (e.g., pickle), or inference servers. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-17",
+    "title": "Intentional ML supply chain compromise",
+    "category_id": 5,
+    "category_name": "AI-Specific Attack Vectors",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "supply_chain",
+      "machine"
+    ],
+    "description": "Subverting third-party ML libraries, base models, datasets, or container images to trigger weight compromise. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-18",
+    "title": "Prompt-triggered code execution",
+    "category_id": 5,
+    "category_name": "AI-Specific Attack Vectors",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Using adversarial prompts or prompt injection against tool-using AI systems to trigger unauthorized code execution. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-19",
+    "title": "Model extraction (exact / cryptanalytic parameter extraction via API)",
+    "category_id": 5,
+    "category_name": "AI-Specific Attack Vectors",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "machine",
+      "network"
+    ],
+    "description": "Recovering exact or high-fidelity model parameters through mathematical/cryptanalytic black-box API queries (RAND RR-A2849-1 OC4/OC5 vector).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-20",
+    "title": "Model distillation",
+    "category_id": 5,
+    "category_name": "AI-Specific Attack Vectors",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "network",
+      "machine"
+    ],
+    "description": "Querying a frontier model at scale to train a surrogate student model replicating frontier capabilities. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-21",
+    "title": "Digital access to air-gapped networks",
+    "category_id": 6,
+    "category_name": "Nontrivial Access to Data or Networks",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "network",
+      "physical"
+    ],
+    "description": "Bridging air-gapped networks digitally via removable media, covert RF/optical channels, or misrouted management planes. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-22",
+    "title": "Side-channel attacks",
+    "category_id": 6,
+    "category_name": "Nontrivial Access to Data or Networks",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "physical",
+      "machine"
+    ],
+    "description": "Extracting cryptographic keys or sensitive data via TEMPEST electromagnetic, power, acoustic, or microarchitectural side-channel emanations (RAND RR-A2849-1 OC4/OC5 vector).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-23",
+    "title": "Eavesdropping and wiretaps",
+    "category_id": 6,
+    "category_name": "Nontrivial Access to Data or Networks",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "network",
+      "physical"
+    ],
+    "description": "Intercepting inter-facility fiber, rack interconnects, or internal traffic via wiretaps or passive eavesdropping. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-24",
+    "title": "Direct physical access to sensitive systems",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "physical",
+      "personnel"
+    ],
+    "description": "Gaining unauthorized hands-on physical access to datacenter racks, storage servers, or enclave workstations. (RAND SL3 Appendix A OC3 feasibility rating: 3/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-25",
+    "title": "Malicious placement of portable devices",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "physical",
+      "personnel"
+    ],
+    "description": "Introducing malicious USB drives, hardware keyloggers, or wireless implants into offices or datacenter floors. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-26",
+    "title": "Physical access to devices in other locations",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC2",
+    "relevant_streams": [
+      "physical",
+      "personnel"
+    ],
+    "description": "Compromising employee laptops, hardware tokens, or access devices outside controlled facilities (travel, home, offices). (RAND SL3 Appendix A OC3 feasibility rating: 3/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-27",
+    "title": "Evasion of physical access controls",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "physical",
+      "personnel"
+    ],
+    "description": "Defeating or bypassing physical perimeter barriers, mantraps, badge readers, or intrusion detection systems (RAND RR-A2849-1 OC4/OC5 vector).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-28",
+    "title": "Penetration of hardware security",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "physical",
+      "machine",
+      "supply_chain"
+    ],
+    "description": "Defeating hardware security mechanisms via voltage glitching, decapping, bus probing, or interdicted hardware implants (RAND RR-A2849-1 OC4/OC5 vector).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-29",
+    "title": "Armed break-in",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC5",
+    "relevant_streams": [
+      "physical"
+    ],
+    "description": "Conducting a forcible armed physical intrusion into a frontier AI datacenter to seize hardware or weights (RAND RR-A2849-1 OC5 vector).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-30",
+    "title": "Military takeover",
+    "category_id": 7,
+    "category_name": "Unauthorized Physical Access to Systems",
+    "in_rand_sl3_dataset": false,
+    "min_adversary_tier": "OC5",
+    "relevant_streams": [
+      "physical"
+    ],
+    "description": "Sovereign military seizure or wartime takeover of datacenter facilities (RAND RR-A2849-1 OC5 vector; outside commercial facility technical controls).",
+    "source_citation": "RAND RR-A2849-1 (Nevo et al., 2024), Securing AI Model Weights (OC4/OC5 attack vector excluded from the SL3 31-vector subset in RR-A4704-1)."
+  },
+  {
+    "vector_id": "MWAV-31",
+    "title": "Services and equipment the organization uses",
+    "category_id": 8,
+    "category_name": "Supply Chain Attacks",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "supply_chain",
+      "machine"
+    ],
+    "description": "Compromising third-party hardware, network appliances, cloud/DCIM equipment, or operational services used by the lab. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-32",
+    "title": "Code and infrastructure incorporated into the codebase",
+    "category_id": 8,
+    "category_name": "Supply Chain Attacks",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "supply_chain",
+      "machine"
+    ],
+    "description": "Injecting malicious payloads into open-source libraries, build pipelines, compilers, or infrastructure-as-code dependencies. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-33",
+    "title": "Vendors with access to information",
+    "category_id": 8,
+    "category_name": "Supply Chain Attacks",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "supply_chain",
+      "personnel"
+    ],
+    "description": "Exploiting privileged maintenance vendors, facility contractors, or third-party service providers with system/site access. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-34",
+    "title": "Bribes and cooperation",
+    "category_id": 9,
+    "category_name": "Human Intelligence",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "personnel"
+    ],
+    "description": "Recruiting an authorized insider via financial bribery, ideological persuasion, or covert cooperation. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-35",
+    "title": "Extortion",
+    "category_id": 9,
+    "category_name": "Human Intelligence",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "personnel"
+    ],
+    "description": "Coercing or blackmailing vetted personnel or family members to exfiltrate weights or disable controls. (RAND SL3 Appendix A OC3 feasibility rating: 4/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-36",
+    "title": "Candidate placement",
+    "category_id": 9,
+    "category_name": "Human Intelligence",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "personnel"
+    ],
+    "description": "Placing a state intelligence operative as a hired employee or researcher inside the AI laboratory. (RAND SL3 Appendix A OC3 feasibility rating: 1/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-37",
+    "title": "Organizational leverage attacks",
+    "category_id": 9,
+    "category_name": "Human Intelligence",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC4",
+    "relevant_streams": [
+      "personnel"
+    ],
+    "description": "Exerting legal, corporate, board-level, or state organizational leverage to compel weight disclosure. (RAND SL3 Appendix A OC3 feasibility rating: 1/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  },
+  {
+    "vector_id": "MWAV-38",
+    "title": "Organizationally approved access",
+    "category_id": 9,
+    "category_name": "Human Intelligence",
+    "in_rand_sl3_dataset": true,
+    "min_adversary_tier": "OC3",
+    "relevant_streams": [
+      "personnel",
+      "machine"
+    ],
+    "description": "Abusing legitimate organizationally approved access to copy or exfiltrate weights without triggering technical blocks. (RAND SL3 Appendix A OC3 feasibility rating: 2/5.)",
+    "source_citation": "RAND RR-A4704-1 (Aguirre et al., 2026), MIT repo RANDCorporation/achieving-ai-model-weight-sl3 (sl3-controls-data.js), derived from RAND RR-A2849-1 (Nevo et al., 2024)."
+  }
+]

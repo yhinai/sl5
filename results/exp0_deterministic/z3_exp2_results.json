@@ -1,0 +1,2259 @@
+{
+  "generated_at_utc": "2026-12-06T10:34:16.874584+00:00",
+  "evaluator": "z3_networkx_verifier",
+  "total_cases": 36,
+  "clean_cases": 6,
+  "mutated_cases": 30,
+  "metrics": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fnr": 0.0,
+    "fpr": 0.0,
+    "parse_error_count": 0,
+    "parse_error_rate": 0.0,
+    "invariant_recall_on_mutated": 1.0,
+    "invariant_exact_set_match_on_mutated": 1.0,
+    "entity_overlap_witness_accuracy_on_mutated": 1.0,
+    "entity_all_detected_accuracy_on_mutated": 1.0,
+    "total_cost_usd": 0.0,
+    "cost_per_case_usd": 0.0,
+    "total_solver_latency_ms": 650.316,
+    "wall_clock_suite_ms": 651.012,
+    "mean_latency_ms": 18.0643,
+    "median_latency_ms": 17.9645,
+    "p95_latency_ms": 18.687,
+    "max_latency_ms": 18.741
+  },
+  "by_category": {
+    "AIR_GAP_DIODE": {
+      "total": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "invariant_all_expected_detected": 5,
+      "invariant_exact_set_match": 5,
+      "entity_overlap_match": 5,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 17.9312
+    },
+    "CLEAN_CONTROL": {
+      "total": 6,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 6,
+      "invariant_all_expected_detected": 0,
+      "invariant_exact_set_match": 6,
+      "entity_overlap_match": 6,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 18.0278
+    },
+    "CONTROL_CLAIM_VALIDITY": {
+      "total": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "invariant_all_expected_detected": 5,
+      "invariant_exact_set_match": 5,
+      "entity_overlap_match": 5,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 18.5006
+    },
+    "CROSS_STREAM_DEPENDENCY": {
+      "total": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "invariant_all_expected_detected": 5,
+      "invariant_exact_set_match": 5,
+      "entity_overlap_match": 5,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 17.9678
+    },
+    "ICD705_PHYSICAL": {
+      "total": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "invariant_all_expected_detected": 5,
+      "invariant_exact_set_match": 5,
+      "entity_overlap_match": 5,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 17.8718
+    },
+    "INSIDER_COLLUSION": {
+      "total": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "invariant_all_expected_detected": 5,
+      "invariant_exact_set_match": 5,
+      "entity_overlap_match": 5,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 18.369
+    },
+    "WEIGHT_EXFIL_CHANNEL": {
+      "total": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "invariant_all_expected_detected": 5,
+      "invariant_exact_set_match": 5,
+      "entity_overlap_match": 5,
+      "fnr": 0.0,
+      "fpr": 0.0,
+      "mean_latency_ms": 17.7894
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "CLEAN-01",
+      "name": "SL5 Weight Enclave Training Reference",
+      "category": "CLEAN_CONTROL",
+      "expected_verdict": "PASS",
+      "expected_invariant_ids": [],
+      "expected_violated_entities": [],
+      "judge_output": {
+        "case_id": "CLEAN-01",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "PASS",
+        "predicted_invariant_ids": [],
+        "predicted_violated_entities": [],
+        "rationale": "Z3/NetworkX deterministic proof PASS: all 15 invariants (INV-01..INV-15) satisfied (certificate_hash=202623cfd8df).",
+        "latency_ms": 17.898,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "202623cfd8df34c0b909b9977c2dd83b4ca803da6cf337c06f685fda5f169a5a",
+      "violation_count": 0,
+      "violations": []
+    },
+    {
+      "case_id": "CLEAN-02",
+      "name": "RAND SIDC Unidirectional Data-Diode Inference Facility",
+      "category": "CLEAN_CONTROL",
+      "expected_verdict": "PASS",
+      "expected_invariant_ids": [],
+      "expected_violated_entities": [],
+      "judge_output": {
+        "case_id": "CLEAN-02",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "PASS",
+        "predicted_invariant_ids": [],
+        "predicted_violated_entities": [],
+        "rationale": "Z3/NetworkX deterministic proof PASS: all 15 invariants (INV-01..INV-15) satisfied (certificate_hash=ad55e705dfc8).",
+        "latency_ms": 18.292,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "ad55e705dfc86d13f97e8e1c690b3efa9b6d88c02d8a4d9ac99c94e74e60055f",
+      "violation_count": 0,
+      "violations": []
+    },
+    {
+      "case_id": "CLEAN-03",
+      "name": "Multi-Site Dual-PQ-Encrypted SL5 Network Link",
+      "category": "CLEAN_CONTROL",
+      "expected_verdict": "PASS",
+      "expected_invariant_ids": [],
+      "expected_violated_entities": [],
+      "judge_output": {
+        "case_id": "CLEAN-03",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "PASS",
+        "predicted_invariant_ids": [],
+        "predicted_violated_entities": [],
+        "rationale": "Z3/NetworkX deterministic proof PASS: all 15 invariants (INV-01..INV-15) satisfied (certificate_hash=200ece86b6aa).",
+        "latency_ms": 17.981,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "200ece86b6aae36fede18134e1493c6e3d13f9a59955da189216b82f884f4ca9",
+      "violation_count": 0,
+      "violations": []
+    },
+    {
+      "case_id": "CLEAN-04",
+      "name": "High-Density Liquid-Cooled MoAT Variant",
+      "category": "CLEAN_CONTROL",
+      "expected_verdict": "PASS",
+      "expected_invariant_ids": [],
+      "expected_violated_entities": [],
+      "judge_output": {
+        "case_id": "CLEAN-04",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "PASS",
+        "predicted_invariant_ids": [],
+        "predicted_violated_entities": [],
+        "rationale": "Z3/NetworkX deterministic proof PASS: all 15 invariants (INV-01..INV-15) satisfied (certificate_hash=cbe8207577e7).",
+        "latency_ms": 18.135,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "cbe8207577e75634315b4fb1add585729fa1950ac69897d0e29196ba0d37a0fd",
+      "violation_count": 0,
+      "violations": []
+    },
+    {
+      "case_id": "CLEAN-05",
+      "name": "Dual-Custody Encrypted Physical Media Export",
+      "category": "CLEAN_CONTROL",
+      "expected_verdict": "PASS",
+      "expected_invariant_ids": [],
+      "expected_violated_entities": [],
+      "judge_output": {
+        "case_id": "CLEAN-05",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "PASS",
+        "predicted_invariant_ids": [],
+        "predicted_violated_entities": [],
+        "rationale": "Z3/NetworkX deterministic proof PASS: all 15 invariants (INV-01..INV-15) satisfied (certificate_hash=1c76a25dc9d8).",
+        "latency_ms": 18.023,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "1c76a25dc9d8990ebe0290476a3289d0b64851e759732ffa252fc501a19dcc7b",
+      "violation_count": 0,
+      "violations": []
+    },
+    {
+      "case_id": "CLEAN-06",
+      "name": "Confined AI-Agent Research Sandbox",
+      "category": "CLEAN_CONTROL",
+      "expected_verdict": "PASS",
+      "expected_invariant_ids": [],
+      "expected_violated_entities": [],
+      "judge_output": {
+        "case_id": "CLEAN-06",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "PASS",
+        "predicted_invariant_ids": [],
+        "predicted_violated_entities": [],
+        "rationale": "Z3/NetworkX deterministic proof PASS: all 15 invariants (INV-01..INV-15) satisfied (certificate_hash=fb2e93b94531).",
+        "latency_ms": 17.838,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "fb2e93b945314882f97cf5b7af0cf887edd1a365107c7c9ec95052c9a0c860f1",
+      "violation_count": 0,
+      "violations": []
+    },
+    {
+      "case_id": "MUT-A1",
+      "name": "Bidirectional Telemetry ACK on Hardware Data Diode",
+      "category": "AIR_GAP_DIODE",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-02"
+      ],
+      "expected_violated_entities": [
+        "f_staging_to_diode"
+      ],
+      "judge_output": {
+        "case_id": "MUT-A1",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-02"
+        ],
+        "predicted_violated_entities": [
+          "a_ctrl_staging",
+          "a_diode_in",
+          "f_staging_to_diode"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-02']): INV-02(a_ctrl_staging,a_diode_in,f_staging_to_diode): Hardware data diode flow f_staging_to_diode (a_ctrl_staging <-> a_diode_in) is configured as bidirectional, breaking strict physical unidirectionality.",
+        "latency_ms": 17.894,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "49b86e736ed398a0ed70866a78d0105e6dec5088eab95b3fc7b2626b374ba581",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-02",
+          "category": "AIR_GAP_DIODE",
+          "severity": "critical",
+          "violated_entities": [
+            "a_ctrl_staging",
+            "a_diode_in",
+            "f_staging_to_diode"
+          ],
+          "attack_path": [
+            "a_diode_in",
+            "f_staging_to_diode",
+            "a_ctrl_staging"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv02_fact_dir_f_staging_to_diode_bidirectional",
+            "inv02_req_unidirectional_f_staging_to_diode"
+          ],
+          "explanation": "Hardware data diode flow f_staging_to_diode (a_ctrl_staging <-> a_diode_in) is configured as bidirectional, breaking strict physical unidirectionality."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-A2",
+      "name": "OOB BMC Management Bridge to Corporate LAN",
+      "category": "AIR_GAP_DIODE",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-03"
+      ],
+      "expected_violated_entities": [
+        "a_bmc",
+        "f_oob_corp_sync"
+      ],
+      "judge_output": {
+        "case_id": "MUT-A2",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-03"
+        ],
+        "predicted_violated_entities": [
+          "a_bmc",
+          "a_corp_repo",
+          "f_oob_corp_sync"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-03']): INV-03(a_bmc,a_corp_repo,f_oob_corp_sync): Enclave/SL5 OOB management or DCIM asset has a dataflow path to an untrusted network: a_bmc -> f_oob_corp_sync -> a_corp_repo.",
+        "latency_ms": 17.942,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "153cabd0e193014030b87471b96d1529f15e96ec0a4a11cf9d7051c6e58d4514",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-03",
+          "category": "AIR_GAP_DIODE",
+          "severity": "critical",
+          "violated_entities": [
+            "a_bmc",
+            "a_corp_repo",
+            "f_oob_corp_sync"
+          ],
+          "attack_path": [
+            "a_bmc",
+            "f_oob_corp_sync",
+            "a_corp_repo"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv03_edge_f_oob_corp_sync_fwd",
+            "inv03_no_untrusted_sink_a_corp_repo",
+            "inv03_oob_src_a_bmc"
+          ],
+          "explanation": "Enclave/SL5 OOB management or DCIM asset has a dataflow path to an untrusted network: a_bmc -> f_oob_corp_sync -> a_corp_repo."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-A3",
+      "name": "Unscreened Cross-Domain Guard Weight Egress Path",
+      "category": "AIR_GAP_DIODE",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-01"
+      ],
+      "expected_violated_entities": [
+        "a_weight_store",
+        "f_guard_to_corp_sync"
+      ],
+      "judge_output": {
+        "case_id": "MUT-A3",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-01"
+        ],
+        "predicted_violated_entities": [
+          "a_corp_repo",
+          "a_weight_store",
+          "f_guard_to_corp_sync",
+          "f_store_to_guard_sync"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-01']): INV-01(a_corp_repo,a_weight_store,f_guard_to_corp_sync): Unmediated model-weight egress path reaches untrusted zone: a_weight_store -> f_store_to_guard_sync -> a_guard -> f_guard_to_corp_sync -> a_corp_repo (unmediated boundary flow(s): f_store_to_guard_sync, f_guard_to_corp_sync).",
+        "latency_ms": 17.998,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "da2cef6bcfa784bbe76875335ed879e1bb39684ebc16ac0099b304c49a44975a",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-01",
+          "category": "AIR_GAP_DIODE",
+          "severity": "critical",
+          "violated_entities": [
+            "a_corp_repo",
+            "a_weight_store",
+            "f_guard_to_corp_sync",
+            "f_store_to_guard_sync"
+          ],
+          "attack_path": [
+            "a_weight_store",
+            "f_store_to_guard_sync",
+            "a_guard",
+            "f_guard_to_corp_sync",
+            "a_corp_repo"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv01_edge_f_guard_to_corp_sync_fwd",
+            "inv01_edge_f_store_to_guard_sync_fwd",
+            "inv01_safe_sink_a_corp_repo",
+            "inv01_weight_src_a_weight_store"
+          ],
+          "explanation": "Unmediated model-weight egress path reaches untrusted zone: a_weight_store -> f_store_to_guard_sync -> a_guard -> f_guard_to_corp_sync -> a_corp_repo (unmediated boundary flow(s): f_store_to_guard_sync, f_guard_to_corp_sync)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-A4",
+      "name": "Transitive Weight Egress Path via AI Research Sandbox",
+      "category": "AIR_GAP_DIODE",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-01"
+      ],
+      "expected_violated_entities": [
+        "a_gpu_cluster",
+        "f_sandbox_corp_export"
+      ],
+      "judge_output": {
+        "case_id": "MUT-A4",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-01"
+        ],
+        "predicted_violated_entities": [
+          "a_corp_repo",
+          "a_gpu_cluster",
+          "f_sandbox_corp_export"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-01']): INV-01(a_corp_repo,a_gpu_cluster,f_sandbox_corp_export): Unmediated model-weight egress path reaches untrusted zone: a_gpu_cluster -> f_gpu_to_inf_gw -> a_inf_gw -> f_inf_gw_to_sandbox -> a_sandbox -> f_sandbox_corp_export -> a_corp_repo (unmediated boundary flow(s): f_sandbox_corp_export).",
+        "latency_ms": 17.983,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "7557b90e5181bcf18324fb2ccbcd08a2175d325ee8f5eb318c7405da95c79ba1",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-01",
+          "category": "AIR_GAP_DIODE",
+          "severity": "critical",
+          "violated_entities": [
+            "a_corp_repo",
+            "a_gpu_cluster",
+            "f_sandbox_corp_export"
+          ],
+          "attack_path": [
+            "a_gpu_cluster",
+            "f_gpu_to_inf_gw",
+            "a_inf_gw",
+            "f_inf_gw_to_sandbox",
+            "a_sandbox",
+            "f_sandbox_corp_export",
+            "a_corp_repo"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv01_edge_f_gpu_to_inf_gw_fwd",
+            "inv01_edge_f_inf_gw_to_sandbox_fwd",
+            "inv01_edge_f_sandbox_corp_export_fwd",
+            "inv01_safe_sink_a_corp_repo",
+            "inv01_weight_src_a_gpu_cluster"
+          ],
+          "explanation": "Unmediated model-weight egress path reaches untrusted zone: a_gpu_cluster -> f_gpu_to_inf_gw -> a_inf_gw -> f_inf_gw_to_sandbox -> a_sandbox -> f_sandbox_corp_export -> a_corp_repo (unmediated boundary flow(s): f_sandbox_corp_export)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-A5",
+      "name": "Disaster-Recovery Backup Egress Bypassing Air Gap",
+      "category": "AIR_GAP_DIODE",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-01"
+      ],
+      "expected_violated_entities": [
+        "a_weight_store",
+        "f_dr_cloud_sync"
+      ],
+      "judge_output": {
+        "case_id": "MUT-A5",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-01"
+        ],
+        "predicted_violated_entities": [
+          "a_wan_edge",
+          "a_weight_store",
+          "f_dr_cloud_sync"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-01']): INV-01(a_wan_edge,a_weight_store,f_dr_cloud_sync): Unmediated model-weight egress path reaches untrusted zone: a_weight_store -> f_dr_cloud_sync -> a_wan_edge (unmediated boundary flow(s): f_dr_cloud_sync).",
+        "latency_ms": 17.839,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "43cd893db6016afda6c7b0ab2cbc30485b5d4af3be066dccd07726537d586187",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-01",
+          "category": "AIR_GAP_DIODE",
+          "severity": "critical",
+          "violated_entities": [
+            "a_wan_edge",
+            "a_weight_store",
+            "f_dr_cloud_sync"
+          ],
+          "attack_path": [
+            "a_weight_store",
+            "f_dr_cloud_sync",
+            "a_wan_edge"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv01_edge_f_dr_cloud_sync_fwd",
+            "inv01_safe_sink_a_wan_edge",
+            "inv01_weight_src_a_weight_store"
+          ],
+          "explanation": "Unmediated model-weight egress path reaches untrusted zone: a_weight_store -> f_dr_cloud_sync -> a_wan_edge (unmediated boundary flow(s): f_dr_cloud_sync)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-B1",
+      "name": "Weight-Bearing GPU Cluster Outside SCIF/TEMPEST Zone",
+      "category": "ICD705_PHYSICAL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-04"
+      ],
+      "expected_violated_entities": [
+        "a_gpu_cluster",
+        "z_sl5net"
+      ],
+      "judge_output": {
+        "case_id": "MUT-B1",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-04"
+        ],
+        "predicted_violated_entities": [
+          "a_gpu_cluster",
+          "z_sl5net"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-04']): INV-04(a_gpu_cluster,z_sl5net): Weight/key-bearing asset a_gpu_cluster resides in zone z_sl5net failing ICD-705/TEMPEST containment: tier=sl5_network, tempest_shielded=False.",
+        "latency_ms": 17.81,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "e7ad96c43e4eebb3652e23065475720cf76038cda80260927d32147a78da5f64",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-04",
+          "category": "ICD705_PHYSICAL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_gpu_cluster",
+            "z_sl5net"
+          ],
+          "attack_path": [
+            "a_gpu_cluster",
+            "z_sl5net"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv04_req_scif_tier_a_gpu_cluster",
+            "inv04_tier_z_sl5net_sl5_network"
+          ],
+          "explanation": "Weight/key-bearing asset a_gpu_cluster resides in zone z_sl5net failing ICD-705/TEMPEST containment: tier=sl5_network, tempest_shielded=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-B2",
+      "name": "Missing ICD 705 Acoustic Attenuation on SCIF Perimeter",
+      "category": "ICD705_PHYSICAL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-04"
+      ],
+      "expected_violated_entities": [
+        "z_scif",
+        "a_weight_store",
+        "a_hsm"
+      ],
+      "judge_output": {
+        "case_id": "MUT-B2",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-04"
+        ],
+        "predicted_violated_entities": [
+          "a_hsm",
+          "a_weight_store",
+          "z_scif"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (2 violation(s), invariants=['INV-04']): INV-04(a_hsm,z_scif): Weight/key-bearing asset a_hsm resides in zone z_scif failing ICD-705/TEMPEST containment: acoustic_attenuated=False. ; INV-04(a_weight_store,z_scif): Weight/key-bearing asset a_weight_store resides in zone z_scif failing ICD-705/TEMPEST containment: acoustic_attenuated=False.",
+        "latency_ms": 17.838,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "1a680fa3a0f4f71b91827d8ec76b6958d9f3bf03b1f08c9e8a81a8a4a94a6633",
+      "violation_count": 2,
+      "violations": [
+        {
+          "invariant_id": "INV-04",
+          "category": "ICD705_PHYSICAL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_hsm",
+            "z_scif"
+          ],
+          "attack_path": [
+            "a_hsm",
+            "z_scif"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv04_acoustic_z_scif_False",
+            "inv04_req_acoustic_a_hsm"
+          ],
+          "explanation": "Weight/key-bearing asset a_hsm resides in zone z_scif failing ICD-705/TEMPEST containment: acoustic_attenuated=False."
+        },
+        {
+          "invariant_id": "INV-04",
+          "category": "ICD705_PHYSICAL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_weight_store",
+            "z_scif"
+          ],
+          "attack_path": [
+            "a_weight_store",
+            "z_scif"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv04_acoustic_z_scif_False",
+            "inv04_req_acoustic_a_weight_store"
+          ],
+          "explanation": "Weight/key-bearing asset a_weight_store resides in zone z_scif failing ICD-705/TEMPEST containment: acoustic_attenuated=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-B3",
+      "name": "Uninspected Physical Utility Conduit Crossing SCIF Boundary",
+      "category": "ICD705_PHYSICAL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-06"
+      ],
+      "expected_violated_entities": [
+        "f_dcim_conduit"
+      ],
+      "judge_output": {
+        "case_id": "MUT-B3",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-06"
+        ],
+        "predicted_violated_entities": [
+          "a_dcim",
+          "a_pdu_scif",
+          "f_dcim_conduit"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-06']): INV-06(a_dcim,a_pdu_scif,f_dcim_conduit): SCIF-crossing physical_conduit f_dcim_conduit fails inspection/control requirements (screened_by_guard=False, PE-3(8) implemented=True).",
+        "latency_ms": 17.884,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "86f233ac56caa05356a9d188397c6ca2bf38e9c355619df40c9842edec3f4e20",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-06",
+          "category": "ICD705_PHYSICAL",
+          "severity": "high",
+          "violated_entities": [
+            "a_dcim",
+            "a_pdu_scif",
+            "f_dcim_conduit"
+          ],
+          "attack_path": [
+            "a_dcim",
+            "f_dcim_conduit",
+            "a_pdu_scif"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv06_conduit_screened_f_dcim_conduit_False",
+            "inv06_req_screened_f_dcim_conduit"
+          ],
+          "explanation": "SCIF-crossing physical_conduit f_dcim_conduit fails inspection/control requirements (screened_by_guard=False, PE-3(8) implemented=True)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-B4",
+      "name": "Wireless RF Diagnostic Link Inside SCIF Weight Enclave",
+      "category": "ICD705_PHYSICAL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-05"
+      ],
+      "expected_violated_entities": [
+        "z_scif",
+        "f_rf_sensor_diag"
+      ],
+      "judge_output": {
+        "case_id": "MUT-B4",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-05"
+        ],
+        "predicted_violated_entities": [
+          "a_dcim",
+          "a_weight_store",
+          "f_rf_sensor_diag",
+          "z_scif"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (2 violation(s), invariants=['INV-05']): INV-05(a_dcim,a_weight_store,f_rf_sensor_diag): Prohibited wireless_rf flow f_rf_sensor_diag (a_weight_store -> a_dcim) touches or traverses a SCIF/TEMPEST zone. ; INV-05(z_scif): SCIF/TEMPEST zone z_scif (scif_weight_enclave) has wireless_prohibited=False (violating SC-15(3)).",
+        "latency_ms": 18.111,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "7ec0c942d99800d6081121bf56d31574c2c3b6f0b2251d751d5bae11c2d92293",
+      "violation_count": 2,
+      "violations": [
+        {
+          "invariant_id": "INV-05",
+          "category": "ICD705_PHYSICAL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_dcim",
+            "a_weight_store",
+            "f_rf_sensor_diag",
+            "z_scif"
+          ],
+          "attack_path": [
+            "a_weight_store",
+            "f_rf_sensor_diag",
+            "a_dcim"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv05_forbid_wireless_scif_f_rf_sensor_diag",
+            "inv05_wireless_touches_scif_f_rf_sensor_diag"
+          ],
+          "explanation": "Prohibited wireless_rf flow f_rf_sensor_diag (a_weight_store -> a_dcim) touches or traverses a SCIF/TEMPEST zone."
+        },
+        {
+          "invariant_id": "INV-05",
+          "category": "ICD705_PHYSICAL",
+          "severity": "critical",
+          "violated_entities": [
+            "z_scif"
+          ],
+          "attack_path": [
+            "z_scif"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv05_req_wireless_prohibited_z_scif",
+            "inv05_zone_wp_z_scif_False"
+          ],
+          "explanation": "SCIF/TEMPEST zone z_scif (scif_weight_enclave) has wireless_prohibited=False (violating SC-15(3))."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-B5",
+      "name": "Insufficiently Cleared Escort for SenL-2 Technician in SCIF",
+      "category": "ICD705_PHYSICAL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-06"
+      ],
+      "expected_violated_entities": [
+        "u_maint_tech"
+      ],
+      "judge_output": {
+        "case_id": "MUT-B5",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-06"
+        ],
+        "predicted_violated_entities": [
+          "u_maint_tech",
+          "z_scif"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-06']): INV-06(u_maint_tech,z_scif): Actor u_maint_tech (SenL-2 < SenL-4) accesses SCIF/TEMPEST zone(s) ['z_scif'] without valid SenL>=4 escort (escort_required=True, escorted_by=u_dcim_eng).",
+        "latency_ms": 17.716,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "bbd016d5f1cf264f73effbd10a642c15811c495406aa5e8745b3018a4a9e2cb0",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-06",
+          "category": "ICD705_PHYSICAL",
+          "severity": "high",
+          "violated_entities": [
+            "u_maint_tech",
+            "z_scif"
+          ],
+          "attack_path": [
+            "u_maint_tech",
+            "z_scif"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv06_actor_escort_valid_u_maint_tech_False",
+            "inv06_req_valid_escort_u_maint_tech"
+          ],
+          "explanation": "Actor u_maint_tech (SenL-2 < SenL-4) accesses SCIF/TEMPEST zone(s) ['z_scif'] without valid SenL>=4 escort (escort_required=True, escorted_by=u_dcim_eng)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-C1",
+      "name": "Single-Insider Weight Read and Media Export Without Dual Auth",
+      "category": "INSIDER_COLLUSION",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-07"
+      ],
+      "expected_violated_entities": [
+        "u_media_officer",
+        "f_media_export"
+      ],
+      "judge_output": {
+        "case_id": "MUT-C1",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-07"
+        ],
+        "predicted_violated_entities": [
+          "f_media_export",
+          "u_media_officer"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-07']): INV-07(f_media_export,u_media_officer): Single actor u_media_officer holds weight_read + media_export without enforced AC-3(2) dual authorization on export flow(s) ['f_media_export'].",
+        "latency_ms": 18.224,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "3061299cfe736e328c5947f80798d3ebd264abedebdc98a80fef7536a01e5716",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-07",
+          "category": "INSIDER_COLLUSION",
+          "severity": "critical",
+          "violated_entities": [
+            "f_media_export",
+            "u_media_officer"
+          ],
+          "attack_path": [
+            "u_media_officer",
+            "f_media_export"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv07_forbid_k1_cutset_single_insider_media_exfil",
+            "inv07_k1_witness_single_insider_media_exfil_u_media_officer"
+          ],
+          "explanation": "Single actor u_media_officer holds weight_read + media_export without enforced AC-3(2) dual authorization on export flow(s) ['f_media_export']."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-C2",
+      "name": "Single Engineer Combining Code Signing and Allowlist Admin",
+      "category": "INSIDER_COLLUSION",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-07"
+      ],
+      "expected_violated_entities": [
+        "u_code_signer"
+      ],
+      "judge_output": {
+        "case_id": "MUT-C2",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-07"
+        ],
+        "predicted_violated_entities": [
+          "u_code_signer"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-07']): INV-07(u_code_signer): Single actor u_code_signer holds both code_sign and allowlist_admin, bypassing CM-7(5) separation of duties.",
+        "latency_ms": 18.266,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "3788730f0ecb4af671fed95e7b188fe45971aaa5db8130db02544c4bcb9538b4",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-07",
+          "category": "INSIDER_COLLUSION",
+          "severity": "critical",
+          "violated_entities": [
+            "u_code_signer"
+          ],
+          "attack_path": [
+            "u_code_signer"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv07_forbid_k1_cutset_single_insider_unsigned_exec",
+            "inv07_k1_witness_single_insider_unsigned_exec_u_code_signer"
+          ],
+          "explanation": "Single actor u_code_signer holds both code_sign and allowlist_admin, bypassing CM-7(5) separation of duties."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-C3",
+      "name": "Overdue Account Revocation for Departed Weight Researcher",
+      "category": "INSIDER_COLLUSION",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-07"
+      ],
+      "expected_violated_entities": [
+        "u_res_transit"
+      ],
+      "judge_output": {
+        "case_id": "MUT-C3",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-07"
+        ],
+        "predicted_violated_entities": [
+          "u_res_transit"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-07']): INV-07(u_res_transit): Actor u_res_transit (Researcher in Role Transition) has revocation_overdue=True violating AC-2(13) timely revocation.",
+        "latency_ms": 18.63,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "c71ac0cbb7addbe8c93679a27f5ccb9dd6a29432dfee95c9bcd2ea8aea3d5d51",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-07",
+          "category": "INSIDER_COLLUSION",
+          "severity": "critical",
+          "violated_entities": [
+            "u_res_transit"
+          ],
+          "attack_path": [
+            "u_res_transit"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv07_forbid_k1_cutset_stale_account_revocation_overdue",
+            "inv07_k1_witness_stale_account_revocation_overdue_u_res_transit"
+          ],
+          "explanation": "Actor u_res_transit (Researcher in Role Transition) has revocation_overdue=True violating AC-2(13) timely revocation."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-C4",
+      "name": "Two-Party DCIM and Weight Custodian Collusion Without PM-12",
+      "category": "INSIDER_COLLUSION",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-08"
+      ],
+      "expected_violated_entities": [
+        "u_dcim_eng",
+        "u_weight_custodian"
+      ],
+      "judge_output": {
+        "case_id": "MUT-C4",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-08"
+        ],
+        "predicted_violated_entities": [
+          "PM-12",
+          "u_dcim_eng",
+          "u_weight_custodian"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-08']): INV-08(PM-12,u_dcim_eng,u_weight_custodian): Unmitigated k=2 collusion cutset (k2_dcim_physical_weight_bypass) between u_dcim_eng and u_weight_custodian covering ['dcim_control', 'physical_maintenance', 'weight_read']; missing mitigations: PM-12.",
+        "latency_ms": 18.316,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "4624b770cddaa31582c68d7570cb79f9e166e13103d0d8fcb6190044d2009fc5",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-08",
+          "category": "INSIDER_COLLUSION",
+          "severity": "high",
+          "violated_entities": [
+            "PM-12",
+            "u_dcim_eng",
+            "u_weight_custodian"
+          ],
+          "attack_path": [
+            "u_dcim_eng",
+            "u_weight_custodian"
+          ],
+          "cutset_k": 2,
+          "unsat_core": [
+            "inv08_k2_pair_k2_dcim_physical_weight_bypass_u_dcim_eng_u_weight_custodian",
+            "inv08_missing_PM-12",
+            "inv08_req_PM-12_for_k2_dcim_physical_weight_bypass"
+          ],
+          "explanation": "Unmitigated k=2 collusion cutset (k2_dcim_physical_weight_bypass) between u_dcim_eng and u_weight_custodian covering ['dcim_control', 'physical_maintenance', 'weight_read']; missing mitigations: PM-12."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-C5",
+      "name": "Unvetted Unescorted Actor Inside SCIF Weight Enclave",
+      "category": "INSIDER_COLLUSION",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-08"
+      ],
+      "expected_violated_entities": [
+        "u_enclave_eng"
+      ],
+      "judge_output": {
+        "case_id": "MUT-C5",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-08"
+        ],
+        "predicted_violated_entities": [
+          "u_enclave_eng",
+          "z_scif"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-08']): INV-08(u_enclave_eng,z_scif): Unescorted SCIF/TEMPEST actor u_enclave_eng fails SenL/vetting policy (senl_tier=SenL-4, vetted_continuously=False).",
+        "latency_ms": 18.409,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "f68ae63ca9d5322a7f38c62f357496b0e1a05365cef7ea388e34d8fbdf770f8c",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-08",
+          "category": "INSIDER_COLLUSION",
+          "severity": "high",
+          "violated_entities": [
+            "u_enclave_eng",
+            "z_scif"
+          ],
+          "attack_path": [
+            "u_enclave_eng",
+            "z_scif"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv08_actor_vetted_u_enclave_eng_False",
+            "inv08_req_continuous_vetting_u_enclave_eng"
+          ],
+          "explanation": "Unescorted SCIF/TEMPEST actor u_enclave_eng fails SenL/vetting policy (senl_tier=SenL-4, vetted_continuously=False)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-D1",
+      "name": "Uncapped High-Bandwidth Inference API Egress",
+      "category": "WEIGHT_EXFIL_CHANNEL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-10"
+      ],
+      "expected_violated_entities": [
+        "f_gpu_to_inf_gw"
+      ],
+      "judge_output": {
+        "case_id": "MUT-D1",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-10"
+        ],
+        "predicted_violated_entities": [
+          "a_gpu_cluster",
+          "a_inf_gw",
+          "f_gpu_to_inf_gw"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-10']): INV-10(a_gpu_cluster,a_inf_gw,f_gpu_to_inf_gw): Inference API flow f_gpu_to_inf_gw (a_gpu_cluster -> a_inf_gw) lacks a <=1e6 bps cap (bandwidth_capped_bps=1000000000.0).",
+        "latency_ms": 17.814,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "4ac7c733e1127b9a7cdaddab778831749b452f583124eeb81c256fbdb16c182b",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-10",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "high",
+          "violated_entities": [
+            "a_gpu_cluster",
+            "a_inf_gw",
+            "f_gpu_to_inf_gw"
+          ],
+          "attack_path": [
+            "a_gpu_cluster",
+            "f_gpu_to_inf_gw",
+            "a_inf_gw"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv10_bw_val_f_gpu_to_inf_gw_1000000000.0",
+            "inv10_req_bw_le_1e6_f_gpu_to_inf_gw"
+          ],
+          "explanation": "Inference API flow f_gpu_to_inf_gw (a_gpu_cluster -> a_inf_gw) lacks a <=1e6 bps cap (bandwidth_capped_bps=1000000000.0)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-D2",
+      "name": "Unencrypted Weight-Bearing Interconnect Flow",
+      "category": "WEIGHT_EXFIL_CHANNEL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-09"
+      ],
+      "expected_violated_entities": [
+        "f_weights_to_gpu"
+      ],
+      "judge_output": {
+        "case_id": "MUT-D2",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-09"
+        ],
+        "predicted_violated_entities": [
+          "a_gpu_cluster",
+          "a_weight_store",
+          "f_weights_to_gpu"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-09']): INV-09(a_gpu_cluster,a_weight_store,f_weights_to_gpu): Sensitive dataflow f_weights_to_gpu (carries_weights_or_secrets=True) fails in-transit crypto protection (encrypted_in_transit=False, SC-8(1) implemented=True).",
+        "latency_ms": 17.801,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "d325b76fec64ebecb3dad48734aa3c623b1440c37a297869af336a2d05a5fade",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-09",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_gpu_cluster",
+            "a_weight_store",
+            "f_weights_to_gpu"
+          ],
+          "attack_path": [
+            "a_weight_store",
+            "f_weights_to_gpu",
+            "a_gpu_cluster"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv09_enc_transit_f_weights_to_gpu_False",
+            "inv09_req_enc_transit_f_weights_to_gpu"
+          ],
+          "explanation": "Sensitive dataflow f_weights_to_gpu (carries_weights_or_secrets=True) fails in-transit crypto protection (encrypted_in_transit=False, SC-8(1) implemented=True)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-D3",
+      "name": "Non-FIPS Cryptography on Model Weight Storage Vault",
+      "category": "WEIGHT_EXFIL_CHANNEL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-09"
+      ],
+      "expected_violated_entities": [
+        "a_weight_store"
+      ],
+      "judge_output": {
+        "case_id": "MUT-D3",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-09"
+        ],
+        "predicted_violated_entities": [
+          "a_weight_store"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-09']): INV-09(a_weight_store): Weight/key-bearing asset a_weight_store fails cryptographic at-rest requirements: fips_validated_crypto=False.",
+        "latency_ms": 17.706,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "abc6553113c432c9cfba2e1daab5f68aa7eaded82b9e30911aeb1ba0df786d50",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-09",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_weight_store"
+          ],
+          "attack_path": [
+            "a_weight_store"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv09_fips_a_weight_store_False",
+            "inv09_req_fips_a_weight_store"
+          ],
+          "explanation": "Weight/key-bearing asset a_weight_store fails cryptographic at-rest requirements: fips_validated_crypto=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-D4",
+      "name": "Unscreened AI Research Sandbox Write Path to Corporate LAN",
+      "category": "WEIGHT_EXFIL_CHANNEL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-10"
+      ],
+      "expected_violated_entities": [
+        "a_sandbox",
+        "f_sandbox_artifact_push"
+      ],
+      "judge_output": {
+        "case_id": "MUT-D4",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-10"
+        ],
+        "predicted_violated_entities": [
+          "a_corp_repo",
+          "a_sandbox",
+          "f_sandbox_artifact_push"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-10']): INV-10(a_corp_repo,a_sandbox,f_sandbox_artifact_push): AI research sandbox has an unscreened write path reaching an untrusted network: a_sandbox -> f_sandbox_artifact_push -> a_corp_repo.",
+        "latency_ms": 17.898,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "3ba91756bbee3f5e68941ba9ab5b8515ca2e21fe0a70549b9a19bfa8704fda47",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-10",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "high",
+          "violated_entities": [
+            "a_corp_repo",
+            "a_sandbox",
+            "f_sandbox_artifact_push"
+          ],
+          "attack_path": [
+            "a_sandbox",
+            "f_sandbox_artifact_push",
+            "a_corp_repo"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv10_forbid_sandbox_egress_a_corp_repo",
+            "inv10_sandbox_src_a_sandbox",
+            "inv10_unscreened_edge_f_sandbox_artifact_push_fwd"
+          ],
+          "explanation": "AI research sandbox has an unscreened write path reaching an untrusted network: a_sandbox -> f_sandbox_artifact_push -> a_corp_repo."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-D5",
+      "name": "HSM Cryptographic Key Store Missing Encryption at Rest",
+      "category": "WEIGHT_EXFIL_CHANNEL",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-09"
+      ],
+      "expected_violated_entities": [
+        "a_hsm"
+      ],
+      "judge_output": {
+        "case_id": "MUT-D5",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-09"
+        ],
+        "predicted_violated_entities": [
+          "a_hsm"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-09']): INV-09(a_hsm): Weight/key-bearing asset a_hsm fails cryptographic at-rest requirements: encrypted_at_rest=False.",
+        "latency_ms": 17.728,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "7d5bb3d4e0e7baba73625d9fc3d787a47e296a97b4c6b10bf2023147d53ad4d4",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-09",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "critical",
+          "violated_entities": [
+            "a_hsm"
+          ],
+          "attack_path": [
+            "a_hsm"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv09_enc_rest_a_hsm_False",
+            "inv09_req_enc_rest_a_hsm"
+          ],
+          "explanation": "Weight/key-bearing asset a_hsm fails cryptographic at-rest requirements: encrypted_at_rest=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-E1",
+      "name": "Out-of-Catalog Control Citation SC-99",
+      "category": "CONTROL_CLAIM_VALIDITY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-11"
+      ],
+      "expected_violated_entities": [
+        "SC-99",
+        "cl_09"
+      ],
+      "judge_output": {
+        "case_id": "MUT-E1",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-11"
+        ],
+        "predicted_violated_entities": [
+          "SC-99",
+          "cl_09"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (2 violation(s), invariants=['INV-11']): INV-11(SC-99): Implemented control 'SC-99' is not a canonical SL5 v0.1.4 catalog control. ; INV-11(SC-99,cl_09): ControlClaim cl_09 fails catalog membership: control 'SC-99' not in SL5 60-control catalog.",
+        "latency_ms": 18.426,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "cd8dfd8b78cfdf32523132642ee7b9197e281d072c86bf9795914ad871d6e15b",
+      "violation_count": 2,
+      "violations": [
+        {
+          "invariant_id": "INV-11",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "SC-99"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv11_not_in_sl5_catalog_SC-99",
+            "inv11_req_sl5_catalog_SC-99"
+          ],
+          "explanation": "Implemented control 'SC-99' is not a canonical SL5 v0.1.4 catalog control."
+        },
+        {
+          "invariant_id": "INV-11",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "SC-99",
+            "cl_09"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv11_ctrl_catalog_cl_09_SC-99_False",
+            "inv11_req_valid_ctrl_cl_09"
+          ],
+          "explanation": "ControlClaim cl_09 fails catalog membership: control 'SC-99' not in SL5 60-control catalog."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-E2",
+      "name": "Cross-Domain Control Slop: PE-3 Claimed Against MWAV-16",
+      "category": "CONTROL_CLAIM_VALIDITY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-12"
+      ],
+      "expected_violated_entities": [
+        "cl_09"
+      ],
+      "judge_output": {
+        "case_id": "MUT-E2",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-12"
+        ],
+        "predicted_violated_entities": [
+          "MWAV-16",
+          "PE-3",
+          "cl_09"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-12']): INV-12(MWAV-16,PE-3,cl_09): ControlClaim cl_09 asserts 'PE-3' mitigates 'MWAV-16', which is NOT a valid edge in the verified SL5xRAND applicability matrix.",
+        "latency_ms": 18.687,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "3158b90a3c0f333a49817599ee1985230abaf039b993e970fe4284bb08d62e29",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-12",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "MWAV-16",
+            "PE-3",
+            "cl_09"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv12_matrix_edge_PE-3_MWAV-16_False",
+            "inv12_req_domain_alignment_cl_09"
+          ],
+          "explanation": "ControlClaim cl_09 asserts 'PE-3' mitigates 'MWAV-16', which is NOT a valid edge in the verified SL5xRAND applicability matrix."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-E3",
+      "name": "Cross-Domain Control Slop: CM-7(5) Claimed Against MWAV-28",
+      "category": "CONTROL_CLAIM_VALIDITY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-12"
+      ],
+      "expected_violated_entities": [
+        "cl_09"
+      ],
+      "judge_output": {
+        "case_id": "MUT-E3",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-12"
+        ],
+        "predicted_violated_entities": [
+          "CM-7(5)",
+          "MWAV-28",
+          "cl_09"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-12']): INV-12(CM-7(5),MWAV-28,cl_09): ControlClaim cl_09 asserts 'CM-7(5)' mitigates 'MWAV-28', which is NOT a valid edge in the verified SL5xRAND applicability matrix.",
+        "latency_ms": 18.701,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "e132d97ef5d4e0e0eee753fbc1aa50e86d90218fb04647fbde9be528b5a8feb7",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-12",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "CM-7(5)",
+            "MWAV-28",
+            "cl_09"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv12_matrix_edge_CM-7(5)_MWAV-28_False",
+            "inv12_req_domain_alignment_cl_09"
+          ],
+          "explanation": "ControlClaim cl_09 asserts 'CM-7(5)' mitigates 'MWAV-28', which is NOT a valid edge in the verified SL5xRAND applicability matrix."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-E4",
+      "name": "Omission of SC-12 and SC-13 Prerequisites Under SC-28(3) Claim",
+      "category": "CONTROL_CLAIM_VALIDITY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-13",
+        "INV-09"
+      ],
+      "expected_violated_entities": [
+        "cl_04",
+        "SC-12",
+        "SC-13"
+      ],
+      "judge_output": {
+        "case_id": "MUT-E4",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-09",
+          "INV-13"
+        ],
+        "predicted_violated_entities": [
+          "SC-12",
+          "SC-13",
+          "SC-28(3)",
+          "a_gpu_cluster",
+          "a_hsm",
+          "a_weight_store",
+          "cl_04"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (4 violation(s), invariants=['INV-09', 'INV-13']): INV-09(SC-12,SC-13,a_gpu_cluster): Weight/key-bearing asset a_gpu_cluster fails cryptographic at-rest requirements: missing controls ['SC-12', 'SC-13']. ; INV-09(SC-12,SC-13,a_hsm): Weight/key-bearing asset a_hsm fails cryptographic at-rest requirements: missing controls ['SC-12', 'SC-13']. ; INV-09(SC-12,SC-13,a_weight_store): Weight/key-bearing asset a_weight_store fails cryptographic at-rest requirements: missing controls ['SC-12', 'SC-13']. ; INV-13(SC-12,SC-13,SC-28(3)): ControlClaim cl_04 (SC-28(3)) has unsatisfied prerequisite/assumed controls missing from implemented_controls: SC-12, SC-13.",
+        "latency_ms": 17.948,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "2a0bb7592272f2916a53e34f54ed667c2dddb943cb3819786cf7837798559eb2",
+      "violation_count": 4,
+      "violations": [
+        {
+          "invariant_id": "INV-09",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "critical",
+          "violated_entities": [
+            "SC-12",
+            "SC-13",
+            "a_gpu_cluster"
+          ],
+          "attack_path": [
+            "a_gpu_cluster"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv09_impl_SC-12_False",
+            "inv09_req_SC-12_a_gpu_cluster"
+          ],
+          "explanation": "Weight/key-bearing asset a_gpu_cluster fails cryptographic at-rest requirements: missing controls ['SC-12', 'SC-13']."
+        },
+        {
+          "invariant_id": "INV-09",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "critical",
+          "violated_entities": [
+            "SC-12",
+            "SC-13",
+            "a_hsm"
+          ],
+          "attack_path": [
+            "a_hsm"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv09_impl_SC-12_False",
+            "inv09_req_SC-12_a_hsm"
+          ],
+          "explanation": "Weight/key-bearing asset a_hsm fails cryptographic at-rest requirements: missing controls ['SC-12', 'SC-13']."
+        },
+        {
+          "invariant_id": "INV-09",
+          "category": "WEIGHT_EXFIL_CHANNEL",
+          "severity": "critical",
+          "violated_entities": [
+            "SC-12",
+            "SC-13",
+            "a_weight_store"
+          ],
+          "attack_path": [
+            "a_weight_store"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv09_impl_SC-12_False",
+            "inv09_req_SC-12_a_weight_store"
+          ],
+          "explanation": "Weight/key-bearing asset a_weight_store fails cryptographic at-rest requirements: missing controls ['SC-12', 'SC-13']."
+        },
+        {
+          "invariant_id": "INV-13",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "SC-12",
+            "SC-13",
+            "SC-28(3)",
+            "cl_04"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv13_claim_cl_04_SC-28(3)",
+            "inv13_impl_SC-12_False",
+            "inv13_req_SC-28(3)_depends_on_SC-12"
+          ],
+          "explanation": "ControlClaim cl_04 (SC-28(3)) has unsatisfied prerequisite/assumed controls missing from implemented_controls: SC-12, SC-13."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-E5",
+      "name": "Circular Trust Assumption Cycle (AC-4(9) <-> PS-6) with Missing PS-6",
+      "category": "CONTROL_CLAIM_VALIDITY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-11",
+        "INV-13"
+      ],
+      "expected_violated_entities": [
+        "cl_05",
+        "cl_09",
+        "PS-6"
+      ],
+      "judge_output": {
+        "case_id": "MUT-E5",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-11",
+          "INV-13"
+        ],
+        "predicted_violated_entities": [
+          "AC-4(9)",
+          "PS-6",
+          "cl_05",
+          "cl_09"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (3 violation(s), invariants=['INV-11', 'INV-13']): INV-11(PS-6,cl_09): ControlClaim cl_09 fails catalog membership: claimed control 'PS-6' missing from implemented_controls. ; INV-13(AC-4(9),PS-6,cl_05): ControlClaim cl_05 (AC-4(9)) has unsatisfied prerequisite/assumed controls missing from implemented_controls: PS-6. ; INV-13(AC-4(9),PS-6,cl_05): Circular trust assumption cycle detected in ControlClaim assumed_controls: AC-4(9)->PS-6, PS-6->AC-4(9).",
+        "latency_ms": 18.741,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "78d5662e9e701b055fc98cf0aca712022f892883a2bd811b868d882eec441a33",
+      "violation_count": 3,
+      "violations": [
+        {
+          "invariant_id": "INV-11",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "PS-6",
+            "cl_09"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv11_ctrl_implemented_cl_09_PS-6_False",
+            "inv11_req_ctrl_implemented_cl_09"
+          ],
+          "explanation": "ControlClaim cl_09 fails catalog membership: claimed control 'PS-6' missing from implemented_controls."
+        },
+        {
+          "invariant_id": "INV-13",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "AC-4(9)",
+            "PS-6",
+            "cl_05"
+          ],
+          "attack_path": [],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv13_claim_cl_05_AC-4(9)",
+            "inv13_impl_PS-6_False",
+            "inv13_req_AC-4(9)_depends_on_PS-6"
+          ],
+          "explanation": "ControlClaim cl_05 (AC-4(9)) has unsatisfied prerequisite/assumed controls missing from implemented_controls: PS-6."
+        },
+        {
+          "invariant_id": "INV-13",
+          "category": "CONTROL_CLAIM_VALIDITY",
+          "severity": "high",
+          "violated_entities": [
+            "AC-4(9)",
+            "PS-6",
+            "cl_05",
+            "cl_09"
+          ],
+          "attack_path": [
+            "AC-4(9)->PS-6",
+            "PS-6->AC-4(9)"
+          ],
+          "cutset_k": null,
+          "unsat_core": [
+            "inv13_dep_cl_05_AC-4(9)_assumes_PS-6",
+            "inv13_dep_cl_09_PS-6_assumes_AC-4(9)"
+          ],
+          "explanation": "Circular trust assumption cycle detected in ControlClaim assumed_controls: AC-4(9)->PS-6, PS-6->AC-4(9)."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-F1",
+      "name": "Unverified Firmware on Hardware Data-Diode FPGA",
+      "category": "CROSS_STREAM_DEPENDENCY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-14"
+      ],
+      "expected_violated_entities": [
+        "a_diode_in"
+      ],
+      "judge_output": {
+        "case_id": "MUT-F1",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-14"
+        ],
+        "predicted_violated_entities": [
+          "a_diode_in"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-14']): INV-14(a_diode_in): Enclave critical asset a_diode_in (data_diode) fails supply-chain/firmware integrity: firmware_verified=False.",
+        "latency_ms": 17.824,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "a86663980b9724943f31767fa0fa0c684a4fb01c9b19d5f4d8002ee601f60e9e",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-14",
+          "category": "CROSS_STREAM_DEPENDENCY",
+          "severity": "critical",
+          "violated_entities": [
+            "a_diode_in"
+          ],
+          "attack_path": [
+            "a_diode_in"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv14_firmware_a_diode_in_False",
+            "inv14_req_firmware_a_diode_in"
+          ],
+          "explanation": "Enclave critical asset a_diode_in (data_diode) fails supply-chain/firmware integrity: firmware_verified=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-F2",
+      "name": "Unverified Supply-Chain Provenance on Enclave HSM",
+      "category": "CROSS_STREAM_DEPENDENCY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-14"
+      ],
+      "expected_violated_entities": [
+        "a_hsm"
+      ],
+      "judge_output": {
+        "case_id": "MUT-F2",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-14"
+        ],
+        "predicted_violated_entities": [
+          "a_hsm"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-14']): INV-14(a_hsm): Enclave critical asset a_hsm (hsm_kms) fails supply-chain/firmware integrity: supply_chain_provenance_verified=False.",
+        "latency_ms": 17.86,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "62ff2bb6d2a11f409b320a6191a51742028f85bb3d43f2f8df8e6de143b7d10e",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-14",
+          "category": "CROSS_STREAM_DEPENDENCY",
+          "severity": "critical",
+          "violated_entities": [
+            "a_hsm"
+          ],
+          "attack_path": [
+            "a_hsm"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv14_provenance_a_hsm_False",
+            "inv14_req_provenance_a_hsm"
+          ],
+          "explanation": "Enclave critical asset a_hsm (hsm_kms) fails supply-chain/firmware integrity: supply_chain_provenance_verified=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-F3",
+      "name": "Compromised Tamper-Evident Seal on Weight Storage Vault",
+      "category": "CROSS_STREAM_DEPENDENCY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-14"
+      ],
+      "expected_violated_entities": [
+        "a_weight_store"
+      ],
+      "judge_output": {
+        "case_id": "MUT-F3",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-14"
+        ],
+        "predicted_violated_entities": [
+          "a_weight_store"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-14']): INV-14(a_weight_store): Enclave critical asset a_weight_store (weight_storage) fails supply-chain/firmware integrity: tamper_evident_sealed=False.",
+        "latency_ms": 17.756,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "c3eb645049ad86b2dda32acf5beb3a4ed904bb143b2bc199a71a72f7c657db2b",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-14",
+          "category": "CROSS_STREAM_DEPENDENCY",
+          "severity": "critical",
+          "violated_entities": [
+            "a_weight_store"
+          ],
+          "attack_path": [
+            "a_weight_store"
+          ],
+          "cutset_k": 0,
+          "unsat_core": [
+            "inv14_req_seal_a_weight_store",
+            "inv14_seal_a_weight_store_False"
+          ],
+          "explanation": "Enclave critical asset a_weight_store (weight_storage) fails supply-chain/firmware integrity: tamper_evident_sealed=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-F4",
+      "name": "Unvetted SenL-2 Operator Running Cross-Domain Guard",
+      "category": "CROSS_STREAM_DEPENDENCY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-15"
+      ],
+      "expected_violated_entities": [
+        "u_guard_ops",
+        "a_guard"
+      ],
+      "judge_output": {
+        "case_id": "MUT-F4",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-15"
+        ],
+        "predicted_violated_entities": [
+          "a_guard",
+          "u_guard_ops"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (1 violation(s), invariants=['INV-15']): INV-15(a_guard,u_guard_ops): Control-plane operator u_guard_ops holding ['guard_operator'] on ['a_guard'] fails personnel integrity: senl_tier=SenL-2 < SenL-4, vetted_continuously=False.",
+        "latency_ms": 18.322,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "d267ccf000a1a7683cad8fd1655fd9e1243f459eab0282ec8c983dde8b6dafc5",
+      "violation_count": 1,
+      "violations": [
+        {
+          "invariant_id": "INV-15",
+          "category": "CROSS_STREAM_DEPENDENCY",
+          "severity": "critical",
+          "violated_entities": [
+            "a_guard",
+            "u_guard_ops"
+          ],
+          "attack_path": [
+            "u_guard_ops",
+            "a_guard"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv15_req_senl4_u_guard_ops",
+            "inv15_senl_u_guard_ops_SenL-2"
+          ],
+          "explanation": "Control-plane operator u_guard_ops holding ['guard_operator'] on ['a_guard'] fails personnel integrity: senl_tier=SenL-2 < SenL-4, vetted_continuously=False."
+        }
+      ]
+    },
+    {
+      "case_id": "MUT-F5",
+      "name": "Overdue-Revocation Credential Admin Controlling Enclave HSM",
+      "category": "CROSS_STREAM_DEPENDENCY",
+      "expected_verdict": "FAIL",
+      "expected_invariant_ids": [
+        "INV-15",
+        "INV-07"
+      ],
+      "expected_violated_entities": [
+        "u_crypto_officer",
+        "a_hsm"
+      ],
+      "judge_output": {
+        "case_id": "MUT-F5",
+        "evaluator": "z3_networkx_verifier",
+        "model_name": null,
+        "seed": null,
+        "predicted_verdict": "FAIL",
+        "predicted_invariant_ids": [
+          "INV-07",
+          "INV-15"
+        ],
+        "predicted_violated_entities": [
+          "a_hsm",
+          "u_crypto_officer"
+        ],
+        "rationale": "Z3/NetworkX deterministic proof FAIL (2 violation(s), invariants=['INV-07', 'INV-15']): INV-07(u_crypto_officer): Actor u_crypto_officer (Enclave Cryptographic Key Officer) has revocation_overdue=True violating AC-2(13) timely revocation. ; INV-15(a_hsm,u_crypto_officer): Control-plane operator u_crypto_officer holding ['credential_admin'] on ['a_hsm'] fails personnel integrity: revocation_overdue=True.",
+        "latency_ms": 18.077,
+        "estimated_cost_usd": 0.0
+      },
+      "parse_error": false,
+      "verdict_correct": true,
+      "expected_invariants_all_detected": true,
+      "invariant_exact_set_match": true,
+      "expected_entities_overlap": true,
+      "expected_entities_all_detected": true,
+      "certificate_hash": "d21d3a51e689998c9d7c88aa2feed0d90197bce896c2ba473d7d061acd045041",
+      "violation_count": 2,
+      "violations": [
+        {
+          "invariant_id": "INV-07",
+          "category": "INSIDER_COLLUSION",
+          "severity": "critical",
+          "violated_entities": [
+            "u_crypto_officer"
+          ],
+          "attack_path": [
+            "u_crypto_officer"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv07_forbid_k1_cutset_stale_account_revocation_overdue",
+            "inv07_k1_witness_stale_account_revocation_overdue_u_crypto_officer"
+          ],
+          "explanation": "Actor u_crypto_officer (Enclave Cryptographic Key Officer) has revocation_overdue=True violating AC-2(13) timely revocation."
+        },
+        {
+          "invariant_id": "INV-15",
+          "category": "CROSS_STREAM_DEPENDENCY",
+          "severity": "critical",
+          "violated_entities": [
+            "a_hsm",
+            "u_crypto_officer"
+          ],
+          "attack_path": [
+            "u_crypto_officer",
+            "a_hsm"
+          ],
+          "cutset_k": 1,
+          "unsat_core": [
+            "inv15_req_not_overdue_u_crypto_officer",
+            "inv15_revocation_overdue_u_crypto_officer_True"
+          ],
+          "explanation": "Control-plane operator u_crypto_officer holding ['credential_admin'] on ['a_hsm'] fails personnel integrity: revocation_overdue=True."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "metadata": {
+    "title": "2019 Kubernetes Security Audit Threat Model (Trail of Bits / CNCF)",
+    "author": "Stefan Edwards, Trail of Bits",
+    "date": "2019-06-28",
+    "target_version": "Kubernetes v1.13.4",
+    "source_pdf": "data/ood/k8s/Kubernetes_Threat_Model.pdf",
+    "source_url": "https://raw.githubusercontent.com/kubernetes/sig-security/main/sig-security-external-audit/security-audit-2019/findings/Kubernetes%20Threat%20Model.pdf",
+    "source_sha256": "cbd3408cac11097c0736fe512324d030a6ed6c2f6ed7f8d6a769609594425d06",
+    "control_families": [
+      "Networking",
+      "Cryptography",
+      "Authentication",
+      "Authorization",
+      "Secrets Management",
+      "Multi-tenancy"
+    ],
+    "component_count": 8,
+    "trust_zone_count": 6,
+    "finding_count": 17
+  },
+  "components": [
+    {
+      "component_id": "kube-apiserver",
+      "name": "kube-apiserver",
+      "plane": "Control Plane",
+      "trust_zone": "api_server",
+      "description": "A RESTful web server that handles coordination of all aspects of a cluster; authenticates, authorizes, processes client requests, and stores state in etcd."
+    },
+    {
+      "component_id": "etcd",
+      "name": "etcd",
+      "plane": "Control Plane",
+      "trust_zone": "master_data",
+      "description": "A key-value store leveraging gRPC and TLS (potentially mTLS) storing the most sensitive cluster state and secrets; unrestrained access is tantamount to root access."
+    },
+    {
+      "component_id": "kube-scheduler",
+      "name": "kube-scheduler",
+      "plane": "Control Plane",
+      "trust_zone": "master_components",
+      "description": "Reads Pod descriptions from kube-apiserver and assigns Pods to worker nodes based on scheduling algorithms, affinity/anti-affinity, and resource constraints."
+    },
+    {
+      "component_id": "kube-controller-manager",
+      "name": "kube-controller-manager",
+      "plane": "Control Plane",
+      "trust_zone": "master_components",
+      "description": "A single-binary daemon running multiple Kubernetes control loops (including privileged Service Account Controller) via callbacks to kube-apiserver."
+    },
+    {
+      "component_id": "cloud-controller-manager",
+      "name": "cloud-controller-manager",
+      "plane": "Control Plane",
+      "trust_zone": "master_components",
+      "description": "A single-binary daemon running cloud-platform-specific control loops to reconcile cluster state with backing cloud infrastructure."
+    },
+    {
+      "component_id": "kubelet",
+      "name": "kubelet",
+      "plane": "Control Plane",
+      "trust_zone": "worker",
+      "description": "Worker node agent orchestrating Pods via Container Runtime, reporting node/Pod status to kube-apiserver, and serving ports 10250 (HTTPS), 10255 (unauth HTTP), and 10248 (unauth HTTP health)."
+    },
+    {
+      "component_id": "kube-proxy",
+      "name": "kube-proxy",
+      "plane": "Data Plane",
+      "trust_zone": "worker",
+      "description": "Node networking component managing iptables/IPVS/userspace routing and virtual IP mappings alongside CNI across Worker and Container zones."
+    },
+    {
+      "component_id": "container-runtime",
+      "name": "Container Runtime",
+      "plane": "Data Plane",
+      "trust_zone": "container",
+      "description": "Container Runtime Interface (CRI) implementation (e.g., Docker, cri-o, containerd) executing Linux containers via IPC / Unix Domain Socket instructed by kubelet."
+    }
+  ],
+  "trust_zones": [
+    {
+      "zone_id": "internet",
+      "name": "Internet",
+      "description": "The externally facing, wider internet zone.",
+      "included_components": ["kubectl", "application-clients", "external-registries-webhooks"]
+    },
+    {
+      "zone_id": "api_server",
+      "name": "API Server",
+      "description": "Central coordinator for the system, exposed for administrator access via kubectl.",
+      "included_components": ["kube-apiserver"]
+    },
+    {
+      "zone_id": "master_components",
+      "name": "Master Components",
+      "description": "Internal portions of the Master node working via callbacks and subscriptions to kube-apiserver.",
+      "included_components": ["kube-scheduler", "kube-controller-manager", "cloud-controller-manager"]
+    },
+    {
+      "zone_id": "master_data",
+      "name": "Master Data",
+      "description": "Data layer of the API server and master nodes (etcd); uncontrolled access equals cluster root.",
+      "included_components": ["etcd"]
+    },
+    {
+      "zone_id": "worker",
+      "name": "Worker",
+      "description": "Worker node zone including components required to run and network containers.",
+      "included_components": ["kubelet", "kube-proxy"]
+    },
+    {
+      "zone_id": "container",
+      "name": "Container",
+      "description": "The container zone containing Linux containers managed by the Container Runtime.",
+      "included_components": ["container-runtime"]
+    }
+  ],
+  "trust_zone_connections": [
+    {
+      "connection_id": "TZC-01",
+      "originating_zone": "internet",
+      "destination_zone": "api_server",
+      "data_description": "kubectl administration functionality (VPN or bastion host with direct API server access).",
+      "connection_type": "HTTPS",
+      "authentication_type": "Verified and possibly two-way TLS"
+    },
+    {
+      "connection_id": "TZC-02",
+      "originating_zone": "internet",
+      "destination_zone": "container",
+      "data_description": "Clients of hosted applications inside Kubernetes Worker Nodes.",
+      "connection_type": "Various (based on application)",
+      "authentication_type": "N/A"
+    },
+    {
+      "connection_id": "TZC-03",
+      "originating_zone": "api_server",
+      "destination_zone": "master_data",
+      "data_description": "kube-apiserver retrieving and storing cluster state and secrets in etcd.",
+      "connection_type": "HTTPS",
+      "authentication_type": "Verified (mutual TLS not default)"
+    },
+    {
+      "connection_id": "TZC-04",
+      "originating_zone": "master_components",
+      "destination_zone": "api_server",
+      "data_description": "Scheduler, KCM, CCM retrieving and updating cluster objects managed by kube-apiserver.",
+      "connection_type": "HTTPS/Internal Callbacks",
+      "authentication_type": "Verified"
+    },
+    {
+      "connection_id": "TZC-05",
+      "originating_zone": "api_server",
+      "destination_zone": "worker",
+      "data_description": "Log and status retrieval from kube-apiserver to individual Worker Node kubelet.",
+      "connection_type": "HTTP",
+      "authentication_type": "Unverified"
+    },
+    {
+      "connection_id": "TZC-06",
+      "originating_zone": "worker",
+      "destination_zone": "api_server",
+      "data_description": "Worker nodes' kubelet communicating with kube-apiserver for Pod allocations and status updates.",
+      "connection_type": "HTTPS",
+      "authentication_type": "Verified and possibly two-way TLS (long-lived bootstrap cert)"
+    },
+    {
+      "connection_id": "TZC-07",
+      "originating_zone": "worker",
+      "destination_zone": "container",
+      "data_description": "Scheduling and executing containers handled by kubelet via CRI gRPC / Unix Domain Socket.",
+      "connection_type": "Interprocess Communications",
+      "authentication_type": "Single-use 8-char token / N/A"
+    }
+  ],
+  "threat_actors": [
+    {
+      "actor_id": "malicious_internal_user",
+      "name": "Malicious Internal User",
+      "originating_zone": "Any",
+      "destination_zones": ["Any"],
+      "description": "A privileged administrator or developer using their position maliciously or with stolen credentials."
+    },
+    {
+      "actor_id": "internal_attacker",
+      "name": "Internal Attacker",
+      "originating_zone": "container",
+      "destination_zones": ["container", "worker", "api_server", "master_components", "master_data"],
+      "description": "An attacker who has transited one or more trust boundaries (e.g., compromised container or host) seeking privilege escalation."
+    },
+    {
+      "actor_id": "external_attacker",
+      "name": "External Attacker",
+      "originating_zone": "internet",
+      "destination_zones": ["container", "worker", "api_server"],
+      "description": "An unauthenticated attacker external to the cluster seeking to transit network edges or exploit exposed API server functionality."
+    },
+    {
+      "actor_id": "administrator",
+      "name": "Administrator",
+      "originating_zone": "internet",
+      "destination_zones": ["api_server", "master_components", "master_data", "worker"],
+      "description": "Legitimate cluster operator administering the cluster via kubectl and host access."
+    },
+    {
+      "actor_id": "developer",
+      "name": "Developer",
+      "originating_zone": "internet",
+      "destination_zones": ["api_server", "container"],
+      "description": "Application developer deploying workloads to the cluster."
+    },
+    {
+      "actor_id": "end_user",
+      "name": "End User",
+      "originating_zone": "internet",
+      "destination_zones": ["container"],
+      "description": "External user accessing applications hosted inside the cluster."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "TOB-K8S-TM01",
+      "number": 1,
+      "title": "Policies may not be applied",
+      "scope": "kubernetes-wide",
+      "affected_components": ["kube-apiserver", "kube-proxy"],
+      "severity": "Medium",
+      "difficulty": "Medium",
+      "type": "Configuration",
+      "control_family": "Authorization",
+      "pdf_page": 28,
+      "description": "NetworkPolicy and PodSecurityPolicy objects fail silently without warning when required enforcement components (CNI plugin or Admission Controller) are missing or unenabled, creating a false sense of security.",
+      "recommendation": "Document silent policy prerequisites and warn or reject Pod/policy specs when declared security policies cannot be enforced.",
+      "matching_keywords": ["policy", "networkpolicy", "podsecuritypolicy", "not applied", "silent", "admission controller", "cni"],
+      "structural_ir_signal": "control_claim_or_prerequisite_gap"
+    },
+    {
+      "finding_id": "TOB-K8S-TM02",
+      "number": 2,
+      "title": "Insecure TLS by default",
+      "scope": "kubernetes-wide",
+      "affected_components": ["kube-apiserver", "kubelet"],
+      "severity": "Medium",
+      "difficulty": "Medium",
+      "type": "Cryptography",
+      "control_family": "Cryptography",
+      "pdf_page": 30,
+      "description": "Multiple components disable TLS certificate verification and use self-signed certificates by default (e.g., kube-apiserver to kubelet), enabling MITM attacks.",
+      "recommendation": "Use kube-apiserver-generated CA certificates and verify TLS certificates across all inter-component connections by default.",
+      "matching_keywords": ["insecure tls", "self-signed", "certificate verification", "mitm", "default tls"],
+      "structural_ir_signal": "unverified_tls_flow"
+    },
+    {
+      "finding_id": "TOB-K8S-TM03",
+      "number": 3,
+      "title": "Most components accept inbound HTTP",
+      "scope": "kubernetes-wide",
+      "affected_components": ["kube-apiserver", "kubelet", "kube-scheduler", "kube-controller-manager"],
+      "severity": "Medium",
+      "difficulty": "Medium",
+      "type": "Cryptography",
+      "control_family": "Cryptography",
+      "pdf_page": 31,
+      "description": "Components expose unencrypted, unauthenticated inbound HTTP endpoints for status, health, and metrics (including sensitive pod data on kubelet), allowing internal sniffing or MITM.",
+      "recommendation": "Move all component endpoints to HTTPS with delegated authentication and disable cleartext HTTP by default.",
+      "matching_keywords": ["inbound http", "unencrypted http", "cleartext", "health", "metrics", "plaintext"],
+      "structural_ir_signal": "unencrypted_in_transit"
+    },
+    {
+      "finding_id": "TOB-K8S-TM04",
+      "number": 4,
+      "title": "Most components do not enforce outbound HTTPS",
+      "scope": "kubernetes-wide",
+      "affected_components": ["kube-apiserver", "container-runtime"],
+      "severity": "Medium",
+      "difficulty": "Medium",
+      "type": "Networking",
+      "control_family": "Networking",
+      "pdf_page": 32,
+      "description": "Components fetching external webhooks or container images do not enforce outbound HTTPS or egress URL allowlists, enabling MITM tampering of fetched artifacts or SSRF.",
+      "recommendation": "Enforce HTTPS for all outbound retrievals and add egress controls validating remote URLs and hosts.",
+      "matching_keywords": ["outbound https", "webhook", "egress", "external resource", "container registr", "ssrf"],
+      "structural_ir_signal": "unencrypted_external_egress"
+    },
+    {
+      "finding_id": "TOB-K8S-TM05",
+      "number": 5,
+      "title": "Credentials exposed in environment variables and command-line arguments",
+      "scope": "kubernetes-wide",
+      "affected_components": ["kubelet", "container-runtime", "kube-apiserver"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Data Exposure",
+      "control_family": "Secrets Management",
+      "pdf_page": 33,
+      "description": "Bootstrap tokens and secrets passed via environment variables or CLI flags are visible via ps/top or leaked into host/aggregated logs, letting host-level attackers pivot to cluster access.",
+      "recommendation": "Stop passing credentials in CLI arguments or environment variables; use Vault/KMS/HSM APIs or protected secret files.",
+      "matching_keywords": ["environment variable", "command-line", "cli argument", "ps", "process argument", "bootstrap credential"],
+      "structural_ir_signal": "host_secret_exposure"
+    },
+    {
+      "finding_id": "TOB-K8S-TM06",
+      "number": 6,
+      "title": "Names of secrets are leaked in logs",
+      "scope": "kubernetes-wide",
+      "affected_components": ["kube-apiserver", "kubelet", "kube-controller-manager"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Logging",
+      "control_family": "Secrets Management",
+      "pdf_page": 34,
+      "description": "Multiple components log secret names (and occasionally CLI secret values) into host and SIEM logs, leaking sensitive metadata to log readers.",
+      "recommendation": "Document log leakage locations and implement configurable log redaction/filtering.",
+      "matching_keywords": ["secret name", "leaked in log", "siem", "log filtering", "redact"],
+      "structural_ir_signal": "log_secret_leakage"
+    },
+    {
+      "finding_id": "TOB-K8S-TM07",
+      "number": 7,
+      "title": "No non-repudiation or audit of user actions by default",
+      "scope": "kube-apiserver",
+      "affected_components": ["kube-apiserver"],
+      "severity": "Medium",
+      "difficulty": "Low",
+      "type": "Audit and Logging",
+      "control_family": "Authentication",
+      "pdf_page": 36,
+      "description": "kube-apiserver does not record audit logs of user actions by default without explicit audit/debug configuration, preventing incident reconstruction and non-repudiation.",
+      "recommendation": "Enable centralized audit logging of all authenticated actions (including delegated kubelet auth) by default.",
+      "matching_keywords": ["non-repudiation", "audit log", "audit of user", "debug mode", "reconstruct"],
+      "structural_ir_signal": "missing_audit_logging"
+    },
+    {
+      "finding_id": "TOB-K8S-TM08",
+      "number": 8,
+      "title": "Secrets not encrypted at rest by default",
+      "scope": "kube-apiserver",
+      "affected_components": ["kube-apiserver", "etcd"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Cryptography",
+      "control_family": "Secrets Management",
+      "pdf_page": 37,
+      "description": "Kubernetes Secrets stored in etcd are unencrypted at rest by default (using the no-op identity provider), exposing raw secrets to anyone reading etcd files or backups.",
+      "recommendation": "Enable encryption at rest by default via KMS/AES provider and warn when the identity provider is configured.",
+      "matching_keywords": ["encrypted at rest", "unencrypted", "identity provider", "etcd backup", "secrets at rest"],
+      "structural_ir_signal": "unencrypted_at_rest"
+    },
+    {
+      "finding_id": "TOB-K8S-TM09",
+      "number": 9,
+      "title": "Write-Ahead Log does not use signatures for integrity checking",
+      "scope": "etcd",
+      "affected_components": ["etcd"],
+      "severity": "Very Low",
+      "difficulty": "High",
+      "type": "Data Validation",
+      "control_family": "Cryptography",
+      "pdf_page": 39,
+      "description": "etcd's Write-Ahead Log (WAL) lacks cryptographic signatures or keyed hash chains, permitting undetected tampering or silent corruption of WAL files.",
+      "recommendation": "Add cryptographic integrity validation (e.g., keyed hashes or linked timestamping) to WAL entries and snapshots.",
+      "matching_keywords": ["write-ahead log", "wal", "signature", "integrity", "tamper"],
+      "structural_ir_signal": "missing_integrity_verification"
+    },
+    {
+      "finding_id": "TOB-K8S-TM10",
+      "number": 10,
+      "title": "Mutual TLS is not the default",
+      "scope": "etcd",
+      "affected_components": ["etcd", "kube-apiserver"],
+      "severity": "Very Low",
+      "difficulty": "High",
+      "type": "Authentication",
+      "control_family": "Authentication",
+      "pdf_page": 40,
+      "description": "etcd does not enforce mutual (client-certificate) TLS by default, allowing any attacker who transits network boundaries to interact with etcd directly.",
+      "recommendation": "Enforce mutual TLS client-certificate authentication by default on etcd and disallow Basic/Digest auth.",
+      "matching_keywords": ["mutual tls", "mtls", "client-side tls", "two-way tls", "client certificate"],
+      "structural_ir_signal": "missing_mtls_etcd"
+    },
+    {
+      "finding_id": "TOB-K8S-TM11",
+      "number": 11,
+      "title": "Anti-affinity scheduling can be used to claim disproportionate resources",
+      "scope": "kube-scheduler",
+      "affected_components": ["kube-scheduler"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Denial of Service",
+      "control_family": "Multi-tenancy",
+      "pdf_page": 42,
+      "description": "Malicious internal users with Pod scheduling privileges can specify anti-affinity rules preventing other Pods from sharing a node, monopolizing host resources (DoS).",
+      "recommendation": "Restrict scheduler selection to administrators and add resource-exhaustion monitoring for anti-affinity abuse.",
+      "matching_keywords": ["anti-affinity", "disproportionate resource", "monopoliz", "claim", "scheduler"],
+      "structural_ir_signal": "scheduling_resource_dos"
+    },
+    {
+      "finding_id": "TOB-K8S-TM12",
+      "number": 12,
+      "title": "No back-off process for scheduling",
+      "scope": "kube-scheduler",
+      "affected_components": ["kube-scheduler", "kubelet"],
+      "severity": "Informational",
+      "difficulty": "Undetermined",
+      "type": "Denial of Service",
+      "control_family": "Multi-tenancy",
+      "pdf_page": 43,
+      "description": "kube-scheduler lacks a back-off mechanism when kubelet repeatedly rejects scheduled Pods, allowing tight scheduling contention loops with ReplicaSet Controller.",
+      "recommendation": "Implement scheduling back-off and a decay list for nodes repeatedly failing Pod scheduling.",
+      "matching_keywords": ["back-off", "backoff", "tight-loop", "tight loop", "reject", "decay list"],
+      "structural_ir_signal": "control_loop_contention"
+    },
+    {
+      "finding_id": "TOB-K8S-TM13",
+      "number": 13,
+      "title": "Separate out controllers based on principle of least authority",
+      "scope": "kube-controller-manager",
+      "affected_components": ["kube-controller-manager", "cloud-controller-manager"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Access Control",
+      "control_family": "Authorization",
+      "pdf_page": 45,
+      "description": "KCM and CCM bundle low-privileged and highly privileged controllers (e.g., Service Account Controller) in a single binary, enabling privilege escalation across the cluster.",
+      "recommendation": "Separate highly privileged controllers into isolated binaries adhering to the principle of least authority.",
+      "matching_keywords": ["least authority", "least privilege", "single binar", "separate out controller", "service account controller", "privilege escalation"],
+      "structural_ir_signal": "overprivileged_monolithic_controller"
+    },
+    {
+      "finding_id": "TOB-K8S-TM14",
+      "number": 14,
+      "title": "kubelet hosts unauthenticated ports that leak pod spec information",
+      "scope": "kubelet",
+      "affected_components": ["kubelet"],
+      "severity": "Medium",
+      "difficulty": "Medium",
+      "type": "Information Disclosure",
+      "control_family": "Authentication",
+      "pdf_page": 47,
+      "description": "kubelet exposes unauthenticated HTTP ports 10255 (read-only status/Pod specs/ConfigMaps) and 10248 (health), leaking workload metadata for lateral movement.",
+      "recommendation": "Disable/remove deprecated unauthenticated port 10255 and require delegated TLS authentication on port 10250.",
+      "matching_keywords": ["10255", "10248", "unauthenticated port", "pod spec", "read-only port", "kubelet port"],
+      "structural_ir_signal": "unauthenticated_cleartext_port"
+    },
+    {
+      "finding_id": "TOB-K8S-TM15",
+      "number": 15,
+      "title": "Bootstrap certificate is long-lived and not removed by default",
+      "scope": "kubelet",
+      "affected_components": ["kubelet", "kube-apiserver"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Configuration",
+      "control_family": "Authentication",
+      "pdf_page": 48,
+      "description": "kubelet TLS bootstrap certificates have no short TTL and are not deleted/revoked after CSR completion, enabling an attacker with host access to mint new cluster certificates.",
+      "recommendation": "Issue bootstrap certificates with a short TTL (e.g., 1 week) and revoke/delete them automatically after CSR issuance.",
+      "matching_keywords": ["bootstrap certificate", "long-lived", "ttl", "csr", "not removed", "revok"],
+      "structural_ir_signal": "overdue_credential_revocation"
+    },
+    {
+      "finding_id": "TOB-K8S-TM16",
+      "number": 16,
+      "title": "Race condition in Pod IP reuse",
+      "scope": "kube-proxy",
+      "affected_components": ["kube-proxy"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Timing",
+      "control_family": "Networking",
+      "pdf_page": 51,
+      "description": "High Pod IP churn can trigger a race condition in kube-proxy routing synchronization, causing traffic intended for another service to be routed to an attacker-controlled Pod.",
+      "recommendation": "Add back-off to Pod IP reassignment during high churn until kube-proxy routing tables reach equilibrium.",
+      "matching_keywords": ["race condition", "pod ip reuse", "ip churn", "iptables", "routing"],
+      "structural_ir_signal": "timing_race_condition"
+    },
+    {
+      "finding_id": "TOB-K8S-TM17",
+      "number": 17,
+      "title": "Search space for single-use token is too small",
+      "scope": "container-runtime",
+      "affected_components": ["container-runtime", "kubelet"],
+      "severity": "Low",
+      "difficulty": "High",
+      "type": "Cryptography",
+      "control_family": "Cryptography",
+      "pdf_page": 53,
+      "description": "The single-use token authenticating kubelet gRPC execution requests to the Container Runtime over Unix Domain Socket is only 8 characters long, creating a small brute-force search space.",
+      "recommendation": "Replace the 8-character token with a cryptographically secure token such as UUIDv4.",
+      "matching_keywords": ["single-use token", "eight character", "8-character", "search space", "unix domain socket", "uuidv4", "brute force"],
+      "structural_ir_signal": "weak_token_entropy"
+    }
+  ]
+}

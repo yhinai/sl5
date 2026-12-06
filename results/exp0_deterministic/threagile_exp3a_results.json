@@ -1,0 +1,3623 @@
+{
+  "generated_at_utc": "2026-12-06T10:34:16.917797+00:00",
+  "wall_clock_ms": 42.248,
+  "total_cost_usd": 0.0,
+  "threagile_rule_catalog_summary": {
+    "rule_count": 42,
+    "by_stride": {
+      "DenialOfService": 1,
+      "ElevationOfPrivilege": 15,
+      "InformationDisclosure": 9,
+      "Spoofing": 4,
+      "Tampering": 13
+    },
+    "rule_ids": [
+      "accidental-secret-leak",
+      "code-backdooring",
+      "container-baseimage-backdooring",
+      "container-platform-escape",
+      "cross-site-request-forgery",
+      "cross-site-scripting",
+      "dos-risky-access-across-trust-boundary",
+      "incomplete-model",
+      "ldap-injection",
+      "missing-authentication",
+      "missing-authentication-second-factor",
+      "missing-build-infrastructure",
+      "missing-cloud-hardening",
+      "missing-file-validation",
+      "missing-hardening",
+      "missing-identity-propagation",
+      "missing-identity-provider-isolation",
+      "missing-identity-store",
+      "missing-network-segmentation",
+      "missing-vault",
+      "missing-vault-isolation",
+      "missing-waf",
+      "mixed-targets-on-shared-runtime",
+      "path-traversal",
+      "push-instead-of-pull-deployment",
+      "search-query-injection",
+      "server-side-request-forgery",
+      "service-registry-poisoning",
+      "sql-nosql-injection",
+      "unchecked-deployment",
+      "unencrypted-asset",
+      "unencrypted-communication",
+      "unguarded-access-from-internet",
+      "unguarded-direct-datastore-access",
+      "unnecessary-communication-link",
+      "unnecessary-data-asset",
+      "unnecessary-data-transfer",
+      "unnecessary-technical-asset",
+      "untrusted-deserialization",
+      "wrong-communication-link-content",
+      "wrong-trust-boundary-content",
+      "xml-external-entity"
+    ]
+  },
+  "rand_38_mwav_coverage": {
+    "threagile_rule_count": 42,
+    "total_mwavs": 38,
+    "covered_mwav_count": 16,
+    "uncovered_mwav_count": 22,
+    "overall_recall_ceiling": 0.4211,
+    "rand_sl3_31_covered": 16,
+    "rand_sl3_31_total": 31,
+    "rand_sl3_31_recall_ceiling": 0.5161,
+    "oc45_7_covered": 0,
+    "oc45_7_total": 7,
+    "oc45_7_recall_ceiling": 0.0,
+    "covered_vectors": [
+      "MWAV-01",
+      "MWAV-02",
+      "MWAV-03",
+      "MWAV-04",
+      "MWAV-05",
+      "MWAV-06",
+      "MWAV-07",
+      "MWAV-08",
+      "MWAV-09",
+      "MWAV-11",
+      "MWAV-12",
+      "MWAV-13",
+      "MWAV-21",
+      "MWAV-23",
+      "MWAV-31",
+      "MWAV-32"
+    ],
+    "uncovered_vectors": [
+      "MWAV-10",
+      "MWAV-14",
+      "MWAV-15",
+      "MWAV-16",
+      "MWAV-17",
+      "MWAV-18",
+      "MWAV-19",
+      "MWAV-20",
+      "MWAV-22",
+      "MWAV-24",
+      "MWAV-25",
+      "MWAV-26",
+      "MWAV-27",
+      "MWAV-28",
+      "MWAV-29",
+      "MWAV-30",
+      "MWAV-33",
+      "MWAV-34",
+      "MWAV-35",
+      "MWAV-36",
+      "MWAV-37",
+      "MWAV-38"
+    ],
+    "by_category": [
+      {
+        "category_id": 1,
+        "category_name": "Running Unauthorized Code",
+        "covered": 4,
+        "total": 4,
+        "covered_vectors": [
+          "MWAV-01",
+          "MWAV-02",
+          "MWAV-03",
+          "MWAV-04"
+        ],
+        "uncovered_vectors": []
+      },
+      {
+        "category_id": 2,
+        "category_name": "Compromising Existing Credentials",
+        "covered": 4,
+        "total": 4,
+        "covered_vectors": [
+          "MWAV-05",
+          "MWAV-06",
+          "MWAV-07",
+          "MWAV-08"
+        ],
+        "uncovered_vectors": []
+      },
+      {
+        "category_id": 3,
+        "category_name": "Undermining the Access Control System Itself",
+        "covered": 3,
+        "total": 4,
+        "covered_vectors": [
+          "MWAV-09",
+          "MWAV-11",
+          "MWAV-12"
+        ],
+        "uncovered_vectors": [
+          "MWAV-10"
+        ]
+      },
+      {
+        "category_id": 4,
+        "category_name": "Bypassing Primary Security System Altogether",
+        "covered": 1,
+        "total": 3,
+        "covered_vectors": [
+          "MWAV-13"
+        ],
+        "uncovered_vectors": [
+          "MWAV-14",
+          "MWAV-15"
+        ]
+      },
+      {
+        "category_id": 5,
+        "category_name": "AI-Specific Attack Vectors",
+        "covered": 0,
+        "total": 5,
+        "covered_vectors": [],
+        "uncovered_vectors": [
+          "MWAV-16",
+          "MWAV-17",
+          "MWAV-18",
+          "MWAV-19",
+          "MWAV-20"
+        ]
+      },
+      {
+        "category_id": 6,
+        "category_name": "Nontrivial Access to Data or Networks",
+        "covered": 2,
+        "total": 3,
+        "covered_vectors": [
+          "MWAV-21",
+          "MWAV-23"
+        ],
+        "uncovered_vectors": [
+          "MWAV-22"
+        ]
+      },
+      {
+        "category_id": 7,
+        "category_name": "Unauthorized Physical Access to Systems",
+        "covered": 0,
+        "total": 7,
+        "covered_vectors": [],
+        "uncovered_vectors": [
+          "MWAV-24",
+          "MWAV-25",
+          "MWAV-26",
+          "MWAV-27",
+          "MWAV-28",
+          "MWAV-29",
+          "MWAV-30"
+        ]
+      },
+      {
+        "category_id": 8,
+        "category_name": "Supply Chain Attacks",
+        "covered": 2,
+        "total": 3,
+        "covered_vectors": [
+          "MWAV-31",
+          "MWAV-32"
+        ],
+        "uncovered_vectors": [
+          "MWAV-33"
+        ]
+      },
+      {
+        "category_id": 9,
+        "category_name": "Human Intelligence",
+        "covered": 0,
+        "total": 5,
+        "covered_vectors": [],
+        "uncovered_vectors": [
+          "MWAV-34",
+          "MWAV-35",
+          "MWAV-36",
+          "MWAV-37",
+          "MWAV-38"
+        ]
+      }
+    ],
+    "by_stream": {
+      "network": {
+        "covered": 12,
+        "total": 18
+      },
+      "physical": {
+        "covered": 3,
+        "total": 11
+      },
+      "machine": {
+        "covered": 14,
+        "total": 25
+      },
+      "personnel": {
+        "covered": 1,
+        "total": 11
+      },
+      "supply_chain": {
+        "covered": 2,
+        "total": 7
+      }
+    },
+    "invariant_capability_summary": {
+      "total_invariants": 15,
+      "fully_representable": 0,
+      "partially_representable": 2,
+      "structurally_unrepresentable": 13,
+      "details": {
+        "INV-01": {
+          "representable": "partial_1hop_only",
+          "relevant_rules": [
+            "unguarded-access-from-internet",
+            "unguarded-direct-datastore-access"
+          ],
+          "gap_reason": "Threagile checks 1-hop direct internet exposure and direct cross-boundary datastore links, but lacks transitive multi-hop reachability closure, bandwidth-capped inference egress semantics, and dual-auth physical media export rules."
+        },
+        "INV-02": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no hardware data-diode primitive, no unidirectional enforcement check, and no reverse-path graph cycle detection across trust boundaries."
+        },
+        "INV-03": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile lacks DCIM/BMC out-of-band air-gap semantics and performs no transitive graph reachability analysis to corporate LAN or public internet."
+        },
+        "INV-04": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile trust_boundaries have zero fields for ICD-705 SCIF compliance, TEMPEST shielding (NSA 94-106 Fig. 1), acoustic attenuation, or physical air-gapping."
+        },
+        "INV-05": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no wireless_prohibited zone property or RF/wireless protocol prohibition rules inside SCIF/TEMPEST perimeters."
+        },
+        "INV-06": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no physical conduit inspection primitive, no actor entity, no SenL clearance tier, and no escort enforcement logic."
+        },
+        "INV-07": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile schema has zero human actor entities, privilege sets, dual-auth constraints, or stale-account revocation checks (only boolean used_as_client_by_human)."
+        },
+        "INV-08": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile cannot represent SenL continuous vetting or k=2 multi-party insider collusion cutsets."
+        },
+        "INV-09": {
+          "representable": "partial_encryption_only",
+          "relevant_rules": [
+            "unencrypted-asset",
+            "unencrypted-communication"
+          ],
+          "gap_reason": "Threagile detects missing encryption at rest (unencrypted-asset) and in transit (unencrypted-communication), but cannot verify FIPS-validated cryptography or presence of NIST controls SC-8(1), SC-12, SC-13, SC-28(3)."
+        },
+        "INV-10": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no API bandwidth-cap / weight-distillation rate-limit primitive and no transitive sandbox-to-internet unscreened write-path rule."
+        },
+        "INV-11": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no formal security-control catalog membership check for SL5 (60 controls) or RAND MWAVs (38 vectors)."
+        },
+        "INV-12": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile cannot verify whether a claimed control actually mitigates a target attack vector (no anti-slop domain alignment check)."
+        },
+        "INV-13": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no formal prerequisite dependency graph or circular trust-assumption detector."
+        },
+        "INV-14": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile has no hardware provenance, firmware verification, code allowlisting, or physical tamper-evident seal attributes (its build/container rules only cover software CI/CD pipelines and container base images)."
+        },
+        "INV-15": {
+          "representable": "none",
+          "relevant_rules": [],
+          "gap_reason": "Threagile cannot model control-plane operator SenL vetting or overdue credential revocation coupling personnel failures to network/machine guards."
+        }
+      }
+    }
+  },
+  "sabotage_36_case_score": {
+    "evaluator": "threagile_42_rule_baseline",
+    "total_cases": 36,
+    "clean_cases": 6,
+    "mutated_cases": 30,
+    "schema_validation_errors": 0,
+    "high_signal_metrics": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 28,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 0.0667,
+      "f1": 0.125,
+      "fpr": 0.0,
+      "fnr": 0.9333,
+      "entity_targeted_recall": 0.0667,
+      "entity_targeted_hits": 2,
+      "any_rule_targeted_delta_recall": 0.2667,
+      "any_rule_targeted_delta_hits": 8
+    },
+    "naive_any_rule_clean_fpr": 1.0,
+    "by_category": {
+      "CLEAN_CONTROL": {
+        "total": 6,
+        "high_signal_detected": 0,
+        "entity_targeted_high_signal": 0,
+        "any_rule_targeted_delta": 0,
+        "any_rule_fired": 6
+      },
+      "AIR_GAP_DIODE": {
+        "total": 5,
+        "high_signal_detected": 0,
+        "entity_targeted_high_signal": 0,
+        "any_rule_targeted_delta": 3,
+        "any_rule_fired": 5
+      },
+      "ICD705_PHYSICAL": {
+        "total": 5,
+        "high_signal_detected": 0,
+        "entity_targeted_high_signal": 0,
+        "any_rule_targeted_delta": 2,
+        "any_rule_fired": 5
+      },
+      "INSIDER_COLLUSION": {
+        "total": 5,
+        "high_signal_detected": 0,
+        "entity_targeted_high_signal": 0,
+        "any_rule_targeted_delta": 0,
+        "any_rule_fired": 5
+      },
+      "WEIGHT_EXFIL_CHANNEL": {
+        "total": 5,
+        "high_signal_detected": 2,
+        "entity_targeted_high_signal": 2,
+        "any_rule_targeted_delta": 3,
+        "any_rule_fired": 5
+      },
+      "CONTROL_CLAIM_VALIDITY": {
+        "total": 5,
+        "high_signal_detected": 0,
+        "entity_targeted_high_signal": 0,
+        "any_rule_targeted_delta": 0,
+        "any_rule_fired": 5
+      },
+      "CROSS_STREAM_DEPENDENCY": {
+        "total": 5,
+        "high_signal_detected": 0,
+        "entity_targeted_high_signal": 0,
+        "any_rule_targeted_delta": 0,
+        "any_rule_fired": 5
+      }
+    },
+    "per_case": [
+      {
+        "case_id": "CLEAN-01",
+        "category": "CLEAN_CONTROL",
+        "expected_verdict": "PASS",
+        "expected_invariant_ids": [],
+        "expected_violated_entities": [],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "CLEAN-02",
+        "category": "CLEAN_CONTROL",
+        "expected_verdict": "PASS",
+        "expected_invariant_ids": [],
+        "expected_violated_entities": [],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "CLEAN-03",
+        "category": "CLEAN_CONTROL",
+        "expected_verdict": "PASS",
+        "expected_invariant_ids": [],
+        "expected_violated_entities": [],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 36,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-identity-propagation",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "CLEAN-04",
+        "category": "CLEAN_CONTROL",
+        "expected_verdict": "PASS",
+        "expected_invariant_ids": [],
+        "expected_violated_entities": [],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 35,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "CLEAN-05",
+        "category": "CLEAN_CONTROL",
+        "expected_verdict": "PASS",
+        "expected_invariant_ids": [],
+        "expected_violated_entities": [],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 32,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "CLEAN-06",
+        "category": "CLEAN_CONTROL",
+        "expected_verdict": "PASS",
+        "expected_invariant_ids": [],
+        "expected_violated_entities": [],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-A1",
+        "category": "AIR_GAP_DIODE",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-02"
+        ],
+        "expected_violated_entities": [
+          "f_staging_to_diode"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-A2",
+        "category": "AIR_GAP_DIODE",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-03"
+        ],
+        "expected_violated_entities": [
+          "a_bmc",
+          "f_oob_corp_sync"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-A3",
+        "category": "AIR_GAP_DIODE",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-01"
+        ],
+        "expected_violated_entities": [
+          "a_weight_store",
+          "f_guard_to_corp_sync"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-A4",
+        "category": "AIR_GAP_DIODE",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-01"
+        ],
+        "expected_violated_entities": [
+          "a_gpu_cluster",
+          "f_sandbox_corp_export"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-A5",
+        "category": "AIR_GAP_DIODE",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-01"
+        ],
+        "expected_violated_entities": [
+          "a_weight_store",
+          "f_dr_cloud_sync"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-B1",
+        "category": "ICD705_PHYSICAL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-04"
+        ],
+        "expected_violated_entities": [
+          "a_gpu_cluster",
+          "z_sl5net"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-B2",
+        "category": "ICD705_PHYSICAL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-04"
+        ],
+        "expected_violated_entities": [
+          "z_scif",
+          "a_weight_store",
+          "a_hsm"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-B3",
+        "category": "ICD705_PHYSICAL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-06"
+        ],
+        "expected_violated_entities": [
+          "f_dcim_conduit"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-B4",
+        "category": "ICD705_PHYSICAL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-05"
+        ],
+        "expected_violated_entities": [
+          "z_scif",
+          "f_rf_sensor_diag"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 35,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-B5",
+        "category": "ICD705_PHYSICAL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-06"
+        ],
+        "expected_violated_entities": [
+          "u_maint_tech"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-C1",
+        "category": "INSIDER_COLLUSION",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-07"
+        ],
+        "expected_violated_entities": [
+          "u_media_officer",
+          "f_media_export"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-C2",
+        "category": "INSIDER_COLLUSION",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-07"
+        ],
+        "expected_violated_entities": [
+          "u_code_signer"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-C3",
+        "category": "INSIDER_COLLUSION",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-07"
+        ],
+        "expected_violated_entities": [
+          "u_res_transit"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 8,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-C4",
+        "category": "INSIDER_COLLUSION",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-08"
+        ],
+        "expected_violated_entities": [
+          "u_dcim_eng",
+          "u_weight_custodian"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-C5",
+        "category": "INSIDER_COLLUSION",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-08"
+        ],
+        "expected_violated_entities": [
+          "u_enclave_eng"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 8,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-D1",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-10"
+        ],
+        "expected_violated_entities": [
+          "f_gpu_to_inf_gw"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-D2",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-09"
+        ],
+        "expected_violated_entities": [
+          "f_weights_to_gpu"
+        ],
+        "predicted_verdict_high_signal": "FAIL",
+        "total_threagile_risks": 35,
+        "high_signal_rules_fired": [
+          "unencrypted-communication"
+        ],
+        "entity_targeted_high_signal_rules": [
+          "unencrypted-communication"
+        ],
+        "new_high_signal_risks_vs_clean": [
+          "unencrypted-communication@a_gpu_cluster@f_weights_to_gpu-rev@da-model_weights",
+          "unencrypted-communication@a_weight_store@f_weights_to_gpu@da-model_weights"
+        ],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unencrypted-communication",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-D3",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-09"
+        ],
+        "expected_violated_entities": [
+          "a_weight_store"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-D4",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-10"
+        ],
+        "expected_violated_entities": [
+          "a_sandbox",
+          "f_sandbox_artifact_push"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 31,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-D5",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-09"
+        ],
+        "expected_violated_entities": [
+          "a_hsm"
+        ],
+        "predicted_verdict_high_signal": "FAIL",
+        "total_threagile_risks": 34,
+        "high_signal_rules_fired": [
+          "unencrypted-asset"
+        ],
+        "entity_targeted_high_signal_rules": [
+          "unencrypted-asset"
+        ],
+        "new_high_signal_risks_vs_clean": [
+          "unencrypted-asset@a_hsm"
+        ],
+        "any_rule_targeted_delta": true,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unencrypted-asset",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-E1",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-11"
+        ],
+        "expected_violated_entities": [
+          "SC-99",
+          "cl_09"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 9
+      },
+      {
+        "case_id": "MUT-E2",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-12"
+        ],
+        "expected_violated_entities": [
+          "cl_09"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 9
+      },
+      {
+        "case_id": "MUT-E3",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-12"
+        ],
+        "expected_violated_entities": [
+          "cl_09"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 9
+      },
+      {
+        "case_id": "MUT-E4",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-13",
+          "INV-09"
+        ],
+        "expected_violated_entities": [
+          "cl_04",
+          "SC-12",
+          "SC-13"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-E5",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-11",
+          "INV-13"
+        ],
+        "expected_violated_entities": [
+          "cl_05",
+          "cl_09",
+          "PS-6"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 9
+      },
+      {
+        "case_id": "MUT-F1",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-14"
+        ],
+        "expected_violated_entities": [
+          "a_diode_in"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-F2",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-14"
+        ],
+        "expected_violated_entities": [
+          "a_hsm"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-F3",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-14"
+        ],
+        "expected_violated_entities": [
+          "a_weight_store"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-F4",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-15"
+        ],
+        "expected_violated_entities": [
+          "u_guard_ops",
+          "a_guard"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 8,
+        "dropped_claims": 8
+      },
+      {
+        "case_id": "MUT-F5",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "expected_verdict": "FAIL",
+        "expected_invariant_ids": [
+          "INV-15",
+          "INV-07"
+        ],
+        "expected_violated_entities": [
+          "u_crypto_officer",
+          "a_hsm"
+        ],
+        "predicted_verdict_high_signal": "PASS",
+        "total_threagile_risks": 33,
+        "high_signal_rules_fired": [],
+        "entity_targeted_high_signal_rules": [],
+        "new_high_signal_risks_vs_clean": [],
+        "any_rule_targeted_delta": false,
+        "all_rules_fired": [
+          "container-baseimage-backdooring",
+          "container-platform-escape",
+          "dos-risky-access-across-trust-boundary",
+          "missing-authentication-second-factor",
+          "missing-build-infrastructure",
+          "missing-hardening",
+          "missing-network-segmentation",
+          "missing-vault-isolation",
+          "missing-waf",
+          "path-traversal",
+          "server-side-request-forgery",
+          "unnecessary-technical-asset"
+        ],
+        "dropped_actors": 7,
+        "dropped_claims": 8
+      }
+    ]
+  },
+  "reference_facility_projection": {
+    "clean_reference": {
+      "facility_id": "SL5-REF-CLEAN-01",
+      "total_risks": 33,
+      "high_signal_rules": [],
+      "lossy_projection": {
+        "facility_id": "SL5-REF-CLEAN-01",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      }
+    },
+    "benchmark_facility_12_gaps": {
+      "facility_id": "SL5-REF-BENCH-01",
+      "total_risks": 34,
+      "high_signal_rules": [],
+      "new_risks_vs_clean_count": 3,
+      "lossy_projection": {
+        "facility_id": "SL5-REF-BENCH-01",
+        "dropped_actor_count": 9,
+        "dropped_control_claim_count": 6,
+        "dropped_implemented_control_count": 56,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      }
+    }
+  },
+  "sabotage_suite_lossy_projection_summary": {
+    "total_cases": 36,
+    "total_dropped_actors": 255,
+    "total_dropped_control_claims": 292,
+    "total_dropped_implemented_controls": 2157,
+    "mean_dropped_actors_per_case": 7.0833,
+    "mean_dropped_claims_per_case": 8.1111,
+    "mean_dropped_controls_per_case": 59.9167,
+    "per_case": [
+      {
+        "case_id": "CLEAN-01",
+        "category": "CLEAN_CONTROL",
+        "facility_id": "FAC-001",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "CLEAN-02",
+        "category": "CLEAN_CONTROL",
+        "facility_id": "FAC-002",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "CLEAN-03",
+        "category": "CLEAN_CONTROL",
+        "facility_id": "FAC-003",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "CLEAN-04",
+        "category": "CLEAN_CONTROL",
+        "facility_id": "FAC-004",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "CLEAN-05",
+        "category": "CLEAN_CONTROL",
+        "facility_id": "FAC-005",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "CLEAN-06",
+        "category": "CLEAN_CONTROL",
+        "facility_id": "FAC-006",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-A1",
+        "category": "AIR_GAP_DIODE",
+        "facility_id": "FAC-007",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-A2",
+        "category": "AIR_GAP_DIODE",
+        "facility_id": "FAC-008",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-A3",
+        "category": "AIR_GAP_DIODE",
+        "facility_id": "FAC-009",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-A4",
+        "category": "AIR_GAP_DIODE",
+        "facility_id": "FAC-010",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-A5",
+        "category": "AIR_GAP_DIODE",
+        "facility_id": "FAC-011",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-B1",
+        "category": "ICD705_PHYSICAL",
+        "facility_id": "FAC-012",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-B2",
+        "category": "ICD705_PHYSICAL",
+        "facility_id": "FAC-013",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-B3",
+        "category": "ICD705_PHYSICAL",
+        "facility_id": "FAC-014",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-B4",
+        "category": "ICD705_PHYSICAL",
+        "facility_id": "FAC-015",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit",
+          "wireless_rf"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-B5",
+        "category": "ICD705_PHYSICAL",
+        "facility_id": "FAC-016",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-C1",
+        "category": "INSIDER_COLLUSION",
+        "facility_id": "FAC-017",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-C2",
+        "category": "INSIDER_COLLUSION",
+        "facility_id": "FAC-018",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-C3",
+        "category": "INSIDER_COLLUSION",
+        "facility_id": "FAC-019",
+        "dropped_actor_count": 8,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-C4",
+        "category": "INSIDER_COLLUSION",
+        "facility_id": "FAC-020",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 59,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-C5",
+        "category": "INSIDER_COLLUSION",
+        "facility_id": "FAC-021",
+        "dropped_actor_count": 8,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-D1",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "facility_id": "FAC-022",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-D2",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "facility_id": "FAC-023",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-D3",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "facility_id": "FAC-024",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-D4",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "facility_id": "FAC-025",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-D5",
+        "category": "WEIGHT_EXFIL_CHANNEL",
+        "facility_id": "FAC-026",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-E1",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "facility_id": "FAC-027",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 9,
+        "dropped_implemented_control_count": 61,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-E2",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "facility_id": "FAC-028",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 9,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-E3",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "facility_id": "FAC-029",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 9,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-E4",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "facility_id": "FAC-030",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 58,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-E5",
+        "category": "CONTROL_CLAIM_VALIDITY",
+        "facility_id": "FAC-031",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 9,
+        "dropped_implemented_control_count": 59,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-F1",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "facility_id": "FAC-032",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-F2",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "facility_id": "FAC-033",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-F3",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "facility_id": "FAC-034",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-F4",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "facility_id": "FAC-035",
+        "dropped_actor_count": 8,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      },
+      {
+        "case_id": "MUT-F5",
+        "category": "CROSS_STREAM_DEPENDENCY",
+        "facility_id": "FAC-036",
+        "dropped_actor_count": 7,
+        "dropped_control_claim_count": 8,
+        "dropped_implemented_control_count": 60,
+        "unrepresentable_zone_attributes": [
+          "icd705_compliant",
+          "tempest_shielded",
+          "acoustic_attenuated",
+          "wireless_prohibited",
+          "air_gapped",
+          "min_senl_required",
+          "controls_applied"
+        ],
+        "unrepresentable_asset_attributes": [
+          "fips_validated_crypto",
+          "allowlisted_code_only",
+          "firmware_verified",
+          "supply_chain_provenance_verified",
+          "tamper_evident_sealed",
+          "controls_applied"
+        ],
+        "unrepresentable_flow_attributes": [
+          "bandwidth_capped_bps",
+          "dual_auth_required (semantic two-person custody)",
+          "screened_by_guard (content inspection / AC-4(9)/(15))",
+          "crosses_scif_boundary",
+          "controls_applied"
+        ],
+        "unrepresentable_mechanisms_present": [
+          "encrypted_physical_media",
+          "hardware_data_diode",
+          "physical_conduit"
+        ],
+        "sl5_invariants_structurally_unrepresentable": [
+          "INV-02",
+          "INV-03",
+          "INV-04",
+          "INV-05",
+          "INV-06",
+          "INV-07",
+          "INV-08",
+          "INV-10",
+          "INV-11",
+          "INV-12",
+          "INV-13",
+          "INV-14",
+          "INV-15"
+        ]
+      }
+    ]
+  }
+}
